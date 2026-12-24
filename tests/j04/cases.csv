@@ -1,0 +1,9 @@
+phase,spentCents,budgetCents,expected
+guided,999,1000,false
+guided,1000,1000,false
+guided,1001,1000,true
+independent,301,300,true
+independent,0,50,false
+independent,0,0,false
+independent,1000,800,true
+independent,1001,1200,false
