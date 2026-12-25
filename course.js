@@ -40,7 +40,7 @@ function paint(){
  put('aititle','Working with AI|Работа с ИИ|Arbeiten mit KI');put('role',guidance[level][0]);put('aibody',guidance[level][1]);
  put('aiguide','Review guide ↗|Руководство по ревью ↗|Review-Leitfaden ↗');el('aiguide').hidden=level===0;
  put('source','Source code ↗|Исходный код ↗|Quellcode ↗');
- put('foot','Fictional data · Simulations only · No sign-in|Учебные данные · Симуляции · Без регистрации|Fiktive Daten · Simulationen · Ohne Anmeldung');
+ put('foot','Fictional data · No sign-in|Учебные данные · Без регистрации|Fiktive Daten · Ohne Anmeldung');
  const [stage,name,q,options,correct,explain,sample,challenge]=lessons[pick];
  const architecture=level===4;
  const label='F'+String(pick+1).padStart(2,'0');
@@ -70,6 +70,7 @@ function paint(){
  });
  el('restart').hidden=architecture;put('restart','↻ Try again|↻ Ещё раз|↻ Erneut versuchen');
  el('java').hidden=level!==0;put('java','Java exercises ↗|Задачи на Java ↗|Java-Aufgaben ↗');
+ j04.paint(level===0&&pick===0);
  put('next',pick===15?(architecture?'Back to start ↺|В начало ↺|Zum Start ↺':'Architecture →|Архитектура →|Architektur →'):'Next case →|Далее →|Nächster Fall →');
  result()
 }
@@ -88,4 +89,93 @@ el('next').onclick=()=>{
 };
 el('topic').onchange=e=>{pick=Number(e.target.value);answer=null;paint()};
 el('lang').onchange=e=>{lang=languages.indexOf(e.target.value);paint()};
+
+const j04 = (() => {
+ const form = el('j04');
+ const messages = {
+  idle: 'The first run downloads about 3.7 MB from jsDelivr. Your code stays in this tab.|При первом запуске с jsDelivr загрузится около 3,7 МБ. Код остаётся в этой вкладке.|Beim ersten Start werden etwa 3,7 MB von jsDelivr geladen. Dein Code bleibt in diesem Tab.',
+  loading: 'Loading Java…|Загружаем Java…|Java wird geladen…',
+  compiling: 'Compiling…|Компиляция…|Kompilierung läuft…',
+  running: 'Running…|Выполнение…|Programm läuft…',
+  done: 'Output|Вывод|Ausgabe',
+  stopped: 'Stopped|Выполнение остановлено|Angehalten',
+  timeout: 'Time limit reached. Check your loops.|Время вышло. Проверьте циклы.|Zeitlimit erreicht. Prüfe deine Schleifen.',
+  limit: 'Output stopped at 4096 characters.|Вывод остановлен на 4096 символах.|Ausgabe bei 4096 Zeichen gestoppt.',
+  compileError: 'Compilation failed. Check the indicated line.|Ошибка компиляции. Проверьте указанную строку.|Kompilierung fehlgeschlagen. Prüfe die angegebene Zeile.',
+  runtimeError: 'Runtime error|Ошибка выполнения|Laufzeitfehler',
+  unavailable: 'Could not load Java. Check your connection and WebAssembly support.|Не удалось загрузить Java. Проверьте соединение и поддержку WebAssembly.|Java konnte nicht geladen werden. Prüfe die Verbindung und die WebAssembly-Unterstützung.',
+ };
+ let runner, attempt = 0, result = { state: 'idle' };
+
+ function report(next) {
+  result = next;
+  const { state, diagnostics = [], output = '' } = result;
+  const busy = ['loading', 'compiling', 'running'].includes(state);
+  el('code').readOnly = el('spent').readOnly = el('budget').readOnly = busy;
+  el('run').disabled = busy;
+  el('stop').disabled = !busy;
+  put('run', state === 'unavailable' ? 'Retry|Повторить|Erneut versuchen' : 'Run Java|Запустить Java|Java starten');
+  el('console').dataset.state = state;
+  put('runStatus', messages[state]);
+  el('diagnostics').textContent = diagnostics.map(d =>
+   d.file ? `${d.file}:${d.line}  ${d.message}` : d.message).join('\n');
+  el('output').textContent = output;
+  el('trace').hidden = state !== 'unavailable';
+  if (state !== 'unavailable') el('trace').open = false;
+ }
+
+ form.onsubmit = async event => {
+  event.preventDefault();
+  if (el('run').disabled) return;
+  if (!runner) {
+   const current = ++attempt;
+   report({ state: 'loading' });
+   try {
+    const { JavaRunner } = await import('./java-runner.js' + (current === 1 ? '' : '?retry=' + current));
+    if (attempt !== current) return;
+    runner = new JavaRunner(report);
+   } catch {
+    if (attempt === current) report({ state: 'unavailable' });
+    return;
+   }
+  }
+  const spent = el('spent').valueAsNumber, budget = el('budget').valueAsNumber;
+  runner.run({
+   'BudgetAlert.java': el('code').value,
+   'Main.java': `public class Main {
+    public static void main(String[] args) {
+        System.out.println(BudgetAlert.exceeds(${spent}, ${budget}));
+    }
+}`,
+  }, 'Main');
+ };
+ el('stop').onclick = () => {
+  attempt++;
+  if (runner) runner.stop();
+  else report({ state: 'stopped' });
+ };
+ form.onreset = () => {
+  attempt++;
+  if (runner) runner.reset();
+  else report({ state: 'idle' });
+ };
+ form.oninput = () => {
+  if (result.state !== 'unavailable' && result.state !== 'idle') report({ state: 'idle' });
+ };
+ return { paint(visible) {
+  form.hidden = !visible;
+  if (!visible) {
+   if (!el('stop').disabled) el('stop').click();
+   return;
+  }
+  put('instructions', 'Edit the comparison. The program prints the result of exceeds(spent, budget).|Измените сравнение. Программа выведет результат вызова exceeds(расходы, лимит).|Ändere den Vergleich. Das Programm gibt das Ergebnis von exceeds(Ausgaben, Budget) aus.');
+  put('spentLabel', 'Spent (cents)|Расходы (центы)|Ausgaben (Cent)');
+  put('budgetLabel', 'Budget (cents)|Лимит (центы)|Budget (Cent)');
+  put('stop', 'Stop|Стоп|Stopp');
+  put('reset', 'Reset|Сбросить|Zurücksetzen');
+  put('traceTitle', 'Guided trace · original example only|Разбор по шагам · только исходный пример|Schritt für Schritt · nur das Startbeispiel');
+  put('traceText', '750 + 250 = 1000. The starter checks 1000 >= 1000 and returns true. The expected warning is false. Your edits have not run.|750 + 250 = 1000. Исходный код проверяет 1000 >= 1000 и возвращает true. Ожидалось false. Ваши правки не запускались.|750 + 250 = 1000. Der Startcode prüft 1000 >= 1000 und gibt true zurück. Erwartet wird false. Deine Änderungen wurden nicht ausgeführt.');
+  report(result);
+ }};
+})();
 paint();
