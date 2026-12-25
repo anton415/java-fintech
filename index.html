@@ -34,6 +34,30 @@
       <div id="choiceLabel" class="eyebrow"></div>
       <div class="answers" id="choices" role="group" aria-labelledby="choiceLabel"></div>
       <div id="feedback" aria-live="polite"></div>
+      <form id="j04" hidden autocomplete="off">
+        <label class="eyebrow" for="code">J04 &nbsp;/&nbsp; BudgetAlert.java</label>
+        <p id="instructions"></p>
+        <textarea id="code" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no" maxlength="8192" aria-describedby="instructions">public final class BudgetAlert {
+    public static boolean exceeds(int spentCents, int budgetCents) {
+        return spentCents &gt;= budgetCents;
+    }
+}</textarea>
+        <div class="inputs">
+          <label><span id="spentLabel"></span><input id="spent" type="number" inputmode="numeric" min="0" max="1200" required value="1000"></label>
+          <label><span id="budgetLabel"></span><input id="budget" type="number" inputmode="numeric" min="0" max="1200" required value="1000"></label>
+        </div>
+        <div class="controls">
+          <button type="submit" id="run"></button>
+          <button type="button" id="stop" disabled></button>
+          <button type="reset" id="reset"></button>
+        </div>
+        <div id="console" role="status" aria-atomic="true">
+          <span id="runStatus"></span>
+          <pre id="diagnostics"></pre>
+          <pre id="output" translate="no"></pre>
+        </div>
+        <details id="trace" hidden><summary id="traceTitle"></summary><p id="traceText"></p></details>
+      </form>
       <div id="design" hidden><p id="brief"></p><a id="guide" href="https://github.com/anton415/java-fintech/wiki/Architecture-studio"></a></div>
       <div class="actions"><button id="restart"></button><a id="java" href="https://github.com/anton415/java-fintech/wiki/Java-exercises"></a><button id="next"></button></div>
     </article>

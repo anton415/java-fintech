@@ -9,6 +9,8 @@ const types = new Map([
   ['styles.css', 'text/css'],
   ['cases.js', 'text/javascript'],
   ['course.js', 'text/javascript'],
+  ['java-runner.js', 'text/javascript'],
+  ['java-worker.js', 'text/javascript'],
 ]);
 
 export async function serve(port, root = resolve(import.meta.dirname, '../..')) {
