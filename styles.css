@@ -1,16 +1,20 @@
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{--ink:#112f30;--muted:#496360;--primary:#066355;--paper:#f6f7f3;--line:#d6dfd8;--soft:#e6f3eb;--lime:#c8f497;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,-apple-system,sans-serif}
 .wrap{width:min(1120px,92%);margin:auto}
 header{background:#fff;border-bottom:1px solid var(--line)}
 .bar,.brand,nav,.intro,.toolbar,.sampletop,.actions,footer,.progress>div{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .bar{min-height:78px}nav{gap:26px}a{color:var(--primary);font-weight:620;font-size:14px;text-decoration:none}
+nav{margin-left:auto;margin-right:12px;flex-wrap:wrap}
+nav a{padding:9px 0;border-bottom:3px solid transparent}
+nav [aria-current]{color:var(--ink);border-color:var(--primary)}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 .brand{font-size:21px;color:var(--ink);letter-spacing:-.7px;gap:11px}
 button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:9px;padding:10px 14px}
 select{max-width:100%;font-size:14px;padding:8px 12px}
 button:hover,select:hover{border-color:var(--primary)}
-:focus-visible{outline:3px solid #ca6716;outline-offset:3px}
+:focus-visible{outline:3px solid #ba580e;outline-offset:3px}
 .intro{margin:42px 0 30px}
 .eyebrow,.sampletop{font:650 12px/1.45 var(--mono);letter-spacing:1.15px;text-transform:uppercase;color:var(--primary)}
 h1,h2,h3,p{margin:0}
@@ -53,8 +57,12 @@ pre{font:500 clamp(15px,1.7vw,19px)/1.65 var(--mono);margin:16px 0 0;white-space
 #feedback:empty{display:none}
 #feedback,#design{background:var(--soft);padding:16px 18px;border-radius:10px;color:#125541;margin-top:16px}
 #feedback.error{color:#883e0a;background:#fff0e7}
-#j04{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
-#j04 .eyebrow{text-transform:none}
+#exercise{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+#exercise .eyebrow{text-transform:none}
+.file,.lessonMeta,.stepNav,#project strong,.walkthrough h2,#run{display:flex;align-items:center;gap:8px}
+.file,.lessonMeta,.stepNav{justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#exercise svg,#project svg,.walkthrough svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#run svg{width:16px;height:16px}
 #instructions{margin:6px 0 12px;color:var(--muted)}
 #code{display:block;width:100%;resize:vertical;border:0;border-radius:12px;padding:15px 18px;font:15px/1.6 var(--mono);color:#e4f2ee;caret-color:var(--lime);background:#102f32;tab-size:4}
 .inputs,.controls{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0;align-items:center;font-weight:600}
@@ -62,7 +70,7 @@ pre{font:500 clamp(15px,1.7vw,19px)/1.65 var(--mono);margin:16px 0 0;white-space
 .inputs input{width:6em;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:16px var(--mono)}
 #run{background:var(--primary);color:white;border-color:var(--primary)}
 #run:hover{background:#0b4a43}
-#j04 button:disabled{opacity:.55;cursor:default}
+button:disabled{opacity:.55;cursor:default}
 #reset{margin-left:auto;border-color:transparent;color:var(--primary)}
 #console{border-radius:9px;padding:12px 15px;background:var(--paper);color:var(--muted)}
 #console[data-state=done]{background:var(--soft);color:var(--primary)}
@@ -71,7 +79,7 @@ pre{font:500 clamp(15px,1.7vw,19px)/1.65 var(--mono);margin:16px 0 0;white-space
 #console pre:empty{display:none}
 #trace{margin-top:14px}
 #trace summary{cursor:pointer;color:var(--primary);font-weight:620}
-#trace p{margin-top:8px}
+#trace p{margin-top:8px;white-space:pre-line}
 @media(max-width:640px){#code{font-size:16px;height:20em;padding:12px}.inputs label{flex:1;align-items:stretch;flex-direction:column;gap:4px}.inputs input{width:100%;min-width:6em}.controls{gap:6px}.controls button{padding:10px 9px}}
 .actions{margin-top:26px;flex-wrap:wrap}
 .actions button{font-size:14px;font-weight:630}
@@ -80,5 +88,82 @@ pre{font:500 clamp(15px,1.7vw,19px)/1.65 var(--mono);margin:16px 0 0;white-space
 #next:hover{background:#0b4a43}
 footer{padding:28px 0 38px;color:var(--muted);font-size:13px}
 footer a{white-space:nowrap}
+.learning .shell{margin-top:32px;row-gap:0}
+.learning aside{padding-top:10px}
+summary{cursor:pointer}
+#chapter summary{margin:0 12px}
+#currentLevel{display:none}
+#chapter #levelPicker{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+#path{margin:14px 0 5px;padding:0;list-style:none}
+#path li>*{display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:14px;border-radius:9px;color:var(--muted)}
+#path b{font:600 13px var(--mono)}
+#path [aria-current]{background:#0b4a43;color:#fff}
+#path [aria-current] b{color:var(--lime)}
+#path li>span:after,#planned:before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid #829891;flex-shrink:0}
+#path li>span:after{margin-left:auto}
+#planned{display:flex;gap:8px;align-items:center;margin:10px 12px 0;color:var(--muted);font-size:13px}
+.learning #levels button{padding:8px 12px;font-size:14px}
+.learning #levels [aria-pressed=true]{color:var(--primary);background:#deeee3}
+.learning #levels [aria-pressed=true] span{color:inherit}
+#project{display:block;padding:15px 16px;border:1px solid #b7d6c6;background:var(--soft);border-radius:12px;align-self:start}
+@media(min-width:851px){
+ .learning .shell{grid-template-rows:auto 1fr}
+ .learning article{grid-area:1/2/3/3}
+}
+#project strong{font-size:16px}
+#model{display:block;font-weight:450;color:#305851;margin-top:5px}
+#lessonTitle{font-size:clamp(34px,4vw,46px);margin-top:14px}
+#objective{margin-bottom:16px}
+.rule{background:var(--soft);border-left:3px solid var(--primary);padding:12px 16px;color:#174e42;border-radius:0 10px 10px 0;font-size:15px}
+.rule strong{display:block;margin-bottom:2px}
+.learning #exercise{border:0;padding:0}
+.learning #code{min-height:11em}
+#storage{font-size:12px}
+.walkthrough{margin:22px 0;border:1px solid var(--line);padding:18px 20px;border-radius:12px}
+.walkthrough h2{color:var(--primary);font:650 18px system-ui,sans-serif;letter-spacing:-.3px;margin:0}
+#stepNote{color:var(--muted);font-size:14px;margin:6px 0 12px}
+#stepCode{display:block;font:600 17px var(--mono);color:var(--ink);margin-bottom:6px}
+.stepNav{margin-top:14px;font:600 14px var(--mono)}
+.stepNav button{font:600 14px system-ui,sans-serif;color:var(--primary)}
+#lessonTools details{border-bottom:1px solid var(--line);padding:14px 0}
+#lessonTools summary{color:var(--primary);font-weight:620}
+#lessonTools details p,#checks,#glossary{margin:10px 0 0}
+#checks{border-collapse:collapse;font:15px var(--mono);width:100%;text-align:left;overflow-wrap:anywhere;table-layout:fixed}
+#checks th{font:600 14px system-ui,sans-serif;color:var(--muted)}
+#checks th,#checks td{padding:7px 4px}
+#checks tr:nth-child(even){background:var(--paper)}
+#glossary dt{font-weight:600;margin-top:10px}
+#glossary dd{margin:2px 0 0;color:var(--muted)}
+@media(max-width:980px){
+ .bar{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0 0}
+ .brand{justify-content:start}
+ nav{grid-row:2;grid-column:span 2;width:100%;margin:0;gap:4px 14px}
+}
+@media(max-width:850px){
+ .learning .shell{margin-top:20px}
+ .learning aside{padding:0}
+ #chapter{margin-bottom:15px}
+ #chapter summary{margin:0;padding:5px 0}
+ #currentLevel{display:inline;float:right;color:var(--muted)}
+ #chapter #levelPicker{margin-top:12px;padding-top:12px}
+ .learning #levels button{padding:7px;font-size:13px}
+ #project{margin-top:14px}
+ .learning #code{min-height:13em}
+}
+@media(max-width:640px){
+ .bar{grid-template-columns:minmax(0,1fr) auto}
+ .bar nav{gap:0 12px;justify-content:start}
+ nav a{font-size:13px;padding:6px 0}
+ .learning article{padding:20px 16px}
+ .learning #levels{gap:3px}
+ .learning #levels button{padding:5px 6px}
+ .learning #code{font-size:15px;height:18em}
+ .walkthrough{padding:14px}
+ .stepNav button{padding:10px}
+}
+@media(max-width:370px){
+ .bar nav{display:grid;grid-template-columns:1fr 1fr}
+ .bar nav a{justify-self:start}
+}
 @media(max-width:850px){.shell{grid-template-columns:1fr;gap:18px}aside{padding:0}#levels{display:flex;flex-wrap:wrap;gap:5px}#levels button{font-size:14px;padding:9px;gap:6px}#assist{margin:14px 0 0;padding:14px 0 0}#assist h3,#assist p{display:inline;font-size:14px;margin-right:8px}#pathlabel{display:none}.intro{margin:23px 0}.bar{min-height:68px}nav{gap:14px}}
 @media(max-width:640px){.bar,.intro,.toolbar,footer{align-items:flex-start;flex-direction:column;gap:10px}.bar{padding:14px 0}nav,.progress,#topic{width:100%;max-width:100%}.progress{margin-top:8px}.progress>div{font-size:12px}.intro{margin-bottom:10px}.brand{font-size:19px}.brand svg{width:32px;height:32px}.question{font-size:16px}.sample{padding:18px 15px}.answers{flex-direction:column;gap:7px}.answers button{font-size:14px;padding:9px}#levels span{display:none}#levels button{font-size:13px;padding:7px}.actions{gap:10px}#java{order:3;flex:0 0 100%}#next{padding:11px 12px}h1{font-size:34px}}

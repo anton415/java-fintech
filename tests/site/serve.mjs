@@ -8,6 +8,7 @@ const types = new Map([
   ['bank.html', 'text/html'],
   ['styles.css', 'text/css'],
   ['cases.js', 'text/javascript'],
+  ['lessons.js', 'text/javascript'],
   ['course.js', 'text/javascript'],
   ['java-runner.js', 'text/javascript'],
   ['java-worker.js', 'text/javascript'],
