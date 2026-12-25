@@ -3,12 +3,12 @@ const el=id=>document.getElementById(id);
 const languages=['en','ru','de'];
 const params=new URLSearchParams(location.search);
 function read(key){try{return localStorage.getItem('jf.'+key)}catch{return null}}
-function remember(key,value){try{localStorage.setItem('jf.'+key,value)}catch{}}
+function remember(key,value){try{localStorage.setItem('jf.'+key,value);return true}catch{return false}}
 let lang=Math.max(0,languages.indexOf(params.get('lang')||read('language')||navigator.language.slice(0,2)));
 let level=Number(params.get('level')||read('level')||0);
 if(!Number.isInteger(level)||level<0||level>4)level=0;
 const section=[0,2,4,10,16];
-const ids=l=>l===4?lessons.map((_,i)=>i):lessons.map((_,i)=>i).slice(section[l],section[l+1]);
+const ids=l=>l===4?financeCases.map((_,i)=>i):financeCases.map((_,i)=>i).slice(section[l],section[l+1]);
 let pick=Number(params.get('case')||read('case')||1)-1;
 if(!ids(level).includes(pick))pick=ids(level)[0];
 let answer=null;
@@ -23,30 +23,47 @@ const guidance=[
  ['Review a delegated task|Проверьте работу агента|Delegierte Arbeit prüfen','Delegate one small change. Inspect the diff, rerun checks and explain what the logs prove.|Поручите агенту небольшую задачу. Изучите изменения, запустите тесты и объясните, что доказывают логи.|Delegiere eine kleine Änderung. Prüfe den Diff, wiederhole die Tests und erkläre, was die Logs belegen.'],
  ['Defend your decision|Защитите решение|Entscheidung begründen','Compare independent proposals using the same constraints. Own the final decision and explain when to revisit it.|Сравните предложения при одинаковых ограничениях. Примите решение и назовите условия для его пересмотра.|Vergleiche Vorschläge unter denselben Bedingungen. Begründe die Entscheidung und nenne einen Anlass zur Neubewertung.']
 ];
+const available = lessonPath.filter(item => !item.planned);
+const lesson = available.find(item => item.id === params.get('lesson'));
+const resume = available.find(item => item.id === read('lesson'));
+const route = (key, value, atLevel = level) => `?lang=${languages[lang]}&level=${atLevel}&${key}=${value}`;
+const lessonUrl = item => route('lesson', item.id);
+const caseUrl = () => route('case', pick + 1);
 function setLevel(l){level=l;pick=ids(level)[0];answer=null;paint();el('levels').children[l].focus({preventScroll:true})}
 function paint(){
  document.documentElement.lang=languages[lang];
  el('lang').value=languages[lang];
- remember('language',languages[lang]);remember('level',level);remember('case',pick+1);
- try{history.replaceState(null,'','?lang='+languages[lang]+'&level='+level+'&case='+(pick+1))}catch{}
+ remember('language',languages[lang]);remember('level',level);
+ if(!lesson)remember('case',pick+1);
+ try{history.replaceState(null,'',lesson?lessonUrl(lesson):caseUrl())}catch{}
  el('lab').href='./bank.html?lang='+languages[lang]+'&level='+level;
- put('series','Interactive preview  /  16 cases|Интерактивная демоверсия  /  16 задач|Interaktive Vorschau  /  16 Fälle');
- put('heading','Java through finance|Java в мире финансов|Java in der Finanzwelt');
- put('solved','Cases solved|Решено задач|Fälle gelöst');put('pathlabel','Learning path|Уровень|Lernpfad');
+ el('learn').href=lessonUrl(lesson||resume||available[0]);
+ el('learn').textContent=!lesson&&resume?say(lessonText.resume)+' '+resume.id:say(lessonText.learn);
+ el('catalogue').href=caseUrl();put('catalogue',lessonText.catalogue);
+ el(lesson?'learn':'catalogue').setAttribute('aria-current','page');
+ el('pathlabel').textContent=say(lessonText.level);
  el('levels').replaceChildren(...stages.map((s,i)=>{
   const b=document.createElement('button'),n=document.createElement('span');
   n.textContent='0'+(i+1);b.append(n,say(s));b.setAttribute('aria-pressed',String(level===i));b.onclick=()=>setLevel(i);return b
  }));
- put('aititle','Working with AI|Работа с ИИ|Arbeiten mit KI');put('role',guidance[level][0]);put('aibody',guidance[level][1]);
- put('aiguide','Review guide ↗|Руководство по ревью ↗|Review-Leitfaden ↗');el('aiguide').hidden=level===0;
  put('source','Source code ↗|Исходный код ↗|Quellcode ↗');
  put('foot','Fictional data · No sign-in|Учебные данные · Без регистрации|Fiktive Daten · Ohne Anmeldung');
- const [stage,name,q,options,correct,explain,sample,challenge]=lessons[pick];
+ if(lesson){
+  paintLesson();
+  exercise.paint(true);
+  return;
+ }
+ put('series','Interactive preview  /  16 cases|Интерактивная демоверсия  /  16 задач|Interaktive Vorschau  /  16 Fälle');
+ put('heading','Java through finance|Java в мире финансов|Java in der Finanzwelt');
+ put('solved','Cases solved|Решено задач|Fälle gelöst');
+ put('aititle','Working with AI|Работа с ИИ|Arbeiten mit KI');put('role',guidance[level][0]);put('aibody',guidance[level][1]);
+ put('aiguide','Review guide ↗|Руководство по ревью ↗|Review-Leitfaden ↗');el('aiguide').hidden=level===0;
+ const [,name,q,options,correct,explain,sample,challenge]=financeCases[pick];
  const architecture=level===4;
  const label='F'+String(pick+1).padStart(2,'0');
- el('topic').replaceChildren(...ids(level).map(i=>new Option('F'+String(i+1).padStart(2,'0')+'  ·  '+say(lessons[i][1]),i)));
+ el('topic').replaceChildren(...ids(level).map(i=>new Option('F'+String(i+1).padStart(2,'0')+'  ·  '+say(financeCases[i][1]),i)));
  el('topic').value=String(pick);el('topic').setAttribute('aria-label',say('Select case|Выберите задачу|Fall auswählen'));
- put('meta',architecture?'A01 – A06 · Design|A01 – A06 · Архитектура|A01 – A06 · Architektur':stage+'  /  '+say(stages[level]));
+ put('meta',architecture?'A01 – A06 · Design|A01 – A06 · Архитектура|A01 – A06 · Architektur':label+'  /  '+say(stages[level]));
  put('name',name);put('question',architecture?challenge:q);
  const java=/^(int |long )/.test(sample);
  put('samplekind',java?'Java · Read the code|Java · Чтение кода|Java · Code lesen':'Scenario · Input|Сценарий · Условия|Szenario · Eingaben');put('number',label);
@@ -70,12 +87,12 @@ function paint(){
  });
  el('restart').hidden=architecture;put('restart','↻ Try again|↻ Ещё раз|↻ Erneut versuchen');
  el('java').hidden=level!==0;put('java','Java exercises ↗|Задачи на Java ↗|Java-Aufgaben ↗');
- j04.paint(level===0&&pick===0);
+ exercise.paint(level===0&&pick===0);
  put('next',pick===15?(architecture?'Back to start ↺|В начало ↺|Zum Start ↺':'Architecture →|Архитектура →|Architektur →'):'Next case →|Далее →|Nächster Fall →');
  result()
 }
 function result(){
- const [,,,,correct,explain]=lessons[pick];
+ const [,,,,correct,explain]=financeCases[pick];
  const success=answer===correct;
  [...el('choices').children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===answer));b.className=i===answer?(success?'right':'wrong'):''});
  el('feedback').className=success?'':'error';
@@ -90,33 +107,145 @@ el('next').onclick=()=>{
 el('topic').onchange=e=>{pick=Number(e.target.value);answer=null;paint()};
 el('lang').onchange=e=>{lang=languages.indexOf(e.target.value);paint()};
 
-const j04 = (() => {
- const form = el('j04');
- const messages = {
-  idle: 'The first run downloads about 3.7 MB from jsDelivr. Your code stays in this tab.|При первом запуске с jsDelivr загрузится около 3,7 МБ. Код остаётся в этой вкладке.|Beim ersten Start werden etwa 3,7 MB von jsDelivr geladen. Dein Code bleibt in diesem Tab.',
-  loading: 'Loading Java…|Загружаем Java…|Java wird geladen…',
-  compiling: 'Compiling…|Компиляция…|Kompilierung läuft…',
-  running: 'Running…|Выполнение…|Programm läuft…',
-  done: 'Output|Вывод|Ausgabe',
-  stopped: 'Stopped|Выполнение остановлено|Angehalten',
-  timeout: 'Time limit reached. Check your loops.|Время вышло. Проверьте циклы.|Zeitlimit erreicht. Prüfe deine Schleifen.',
-  limit: 'Output stopped at 4096 characters.|Вывод остановлен на 4096 символах.|Ausgabe bei 4096 Zeichen gestoppt.',
-  compileError: 'Compilation failed. Check the indicated line.|Ошибка компиляции. Проверьте указанную строку.|Kompilierung fehlgeschlagen. Prüfe die angegebene Zeile.',
-  runtimeError: 'Runtime error|Ошибка выполнения|Laufzeitfehler',
-  unavailable: 'Could not load Java. Check your connection and WebAssembly support.|Не удалось загрузить Java. Проверьте соединение и поддержку WebAssembly.|Java konnte nicht geladen werden. Prüfe die Verbindung und die WebAssembly-Unterstützung.',
- };
+function element(tag, text) {
+ const item = document.createElement(tag);
+ item.textContent = text;
+ return item;
+}
+
+function paintLesson() {
+ const t = lessonText;
+ document.title = lesson.id + ' · ' + say(lesson.title) + ' — Java in Fintech';
+ put('pathTitle',t.path);
+ put('currentLevel',stages[level]);
+ put('planned',t.planned);
+ el('path').replaceChildren(...lessonPath.map(item => {
+  const row = document.createElement('li');
+  const entry = document.createElement(item.planned ? 'span' : 'a');
+  entry.append(element('b',item.id), say(item.title));
+  if (item.planned) entry.title = say(t.planned);
+  else entry.href = lessonUrl(item);
+  if (item === lesson) entry.setAttribute('aria-current','page');
+  row.append(entry);
+  return row;
+ }));
+ el('lessonId').textContent = lesson.id + '  /  ' + say(t.path);
+ el('prerequisites').textContent = lesson.prerequisites.length
+  ? say(t.prerequisite) + ' · ' + lesson.prerequisites.join(', ') : '';
+ put('lessonTitle',lesson.title);
+ put('objective',lesson.objective);
+ put('ruleLabel',t.rule);
+ put('rule',lesson.rule);
+ if (lesson.project) {
+  el('project').hidden = false;
+  el('project').href = lesson.project + '?lang=' + languages[lang] + '&level=' + level;
+  put('simulate',t.simulate);
+  put('model',t.model);
+ }
+ put('checksTitle',t.checks);
+ const header = document.createElement('tr');
+ header.append(...lesson.inputs.map(input => element('th',say(input.label))), element('th',say(t.checks)));
+ el('checks').replaceChildren(header,...lesson.checks.map(check => {
+  const row = document.createElement('tr');
+  row.append(...[...check.inputs,check.expected].map(value => element('td',value)));
+  return row;
+ }));
+ put('hintTitle',t.hints);
+ el('hints').replaceChildren(...lesson.hints.map(text => element('p',say(text))));
+ put('explanationTitle',t.explanation);
+ put('explanation',lesson.explanation);
+ put('glossaryTitle',t.glossary);
+ el('glossary').replaceChildren(...lesson.terms.flatMap(key => {
+  const {term,definition} = glossary[key];
+  return [element('dt',say(term)),element('dd',say(definition))];
+ }));
+
+ const index = available.indexOf(lesson);
+ const previous = available[index-1], next = available[index+1];
+ el('previousLesson').href = previous ? lessonUrl(previous) : caseUrl();
+ el('previousLesson').textContent = '← ' + (previous ? say(t.back) + ' · ' + previous.id : say(t.cases));
+ el('nextLesson').hidden = !next;
+ if (next) {
+  el('nextLesson').href = lessonUrl(next);
+  el('nextLesson').textContent = say(t.next) + ' · ' + next.id + ' →';
+ }
+ el('relatedCase').hidden = !lesson.caseId;
+ if (lesson.caseId) {
+  const number = Number(lesson.caseId.slice(1));
+  el('relatedCase').href = route('case',number,0);
+  el('relatedCase').textContent = lesson.caseId + ' · ' + say(financeCases[number-1][1]) + ' →';
+ }
+}
+
+if (lesson) {
+ document.body.classList.add('learning');
+ for (const id of ['caseIntro','caseBody','caseActions','assist']) el(id).hidden = true;
+ for (const id of ['chapter','lessonIntro','lessonTools']) el(id).hidden = false;
+ el('chapter').append(el('levelPicker'));
+ el('chapter').open = matchMedia('(min-width: 851px)').matches;
+ remember('lesson',lesson.id);
+}
+
+// F01 keeps its in-tab editor. Only the dedicated lesson route resumes a draft.
+const exercise = (() => {
+ const form = el('exercise');
+ const task = lesson || available.find(item => item.caseId === 'F01');
+ const key = 'draft.' + task.id;
+ let step = 0, saved = false;
+ el('code').defaultValue = task.starter;
+ const inputs = task.inputs.map(({id,min,max,value}) => {
+  const label = document.createElement('label');
+  const field = document.createElement('input');
+  Object.assign(field,{id,type:'number',inputMode:'numeric',min,max,defaultValue:value,required:true});
+  label.append(document.createElement('span'),field);
+  el('inputs').append(label);
+  return field;
+ });
+
+ function showStep() {
+  const original = el('code').value === task.starter && inputs.every(field => field.value === field.defaultValue);
+  put('stepTitle',lessonText.step);
+  put('stepNote',original ? lessonText.replay : lessonText.changed);
+  el('stepBody').firstElementChild.hidden = !original;
+  el('stepCode').textContent = task.steps[step].code;
+  put('stepText',task.steps[step].text);
+  el('stepCount').textContent = (step+1) + ' / ' + task.steps.length;
+  el('stepBack').textContent = '← ' + say(lessonText.back);
+  el('stepNext').textContent = say(lessonText.next) + ' →';
+  el('stepBack').disabled = !original || step === 0;
+  el('stepNext').disabled = !original || step === task.steps.length-1;
+  put('storage',saved ? lessonText.saved : lessonText.session);
+ }
+ function saveDraft() {
+  const draft = { code: el('code').value, inputs: inputs.map(field => field.value), step };
+  saved = remember(key,JSON.stringify(draft));
+  showStep();
+ }
+ if (lesson) {
+  let draft;
+  try { draft = JSON.parse(read(key)) } catch {}
+  if (typeof draft?.code === 'string' && Array.isArray(draft.inputs) && draft.inputs.length === inputs.length
+      && draft.inputs.every(value => typeof value === 'string') && Number.isInteger(draft.step) && task.steps[draft.step]) {
+   el('code').value = draft.code;
+   inputs.forEach((field,i) => { field.value = draft.inputs[i] });
+   step = draft.step;
+  }
+  saveDraft();
+  el('stepBack').onclick = () => { step--; saveDraft() };
+  el('stepNext').onclick = () => { step++; saveDraft() };
+ }
  let runner, attempt = 0, result = { state: 'idle' };
 
  function report(next) {
   result = next;
   const { state, diagnostics = [], output = '' } = result;
   const busy = ['loading', 'compiling', 'running'].includes(state);
-  el('code').readOnly = el('spent').readOnly = el('budget').readOnly = busy;
+  for (const field of [el('code'), ...inputs]) field.readOnly = busy;
   el('run').disabled = busy;
   el('stop').disabled = !busy;
-  put('run', state === 'unavailable' ? 'Retry|Повторить|Erneut versuchen' : 'Run Java|Запустить Java|Java starten');
+  put('runLabel', state === 'unavailable' ? lessonText.retry : lessonText.run);
   el('console').dataset.state = state;
-  put('runStatus', messages[state]);
+  put('runStatus', lessonText[state]);
   el('diagnostics').textContent = diagnostics.map(d =>
    d.file ? `${d.file}:${d.line}  ${d.message}` : d.message).join('\n');
   el('output').textContent = output;
@@ -139,12 +268,12 @@ const j04 = (() => {
     return;
    }
   }
-  const spent = el('spent').valueAsNumber, budget = el('budget').valueAsNumber;
+  const args = inputs.map(field => field.valueAsNumber).join(', ');
   runner.run({
-   'BudgetAlert.java': el('code').value,
+   [task.file]: el('code').value,
    'Main.java': `public class Main {
     public static void main(String[] args) {
-        System.out.println(BudgetAlert.exceeds(${spent}, ${budget}));
+        System.out.println(${task.method}(${args}));
     }
 }`,
   }, 'Main');
@@ -154,13 +283,19 @@ const j04 = (() => {
   if (runner) runner.stop();
   else report({ state: 'stopped' });
  };
- form.onreset = () => {
+ el('reset').onclick = () => {
   attempt++;
+  for (const field of [el('code'), ...inputs]) field.value = field.defaultValue;
   if (runner) runner.reset();
   else report({ state: 'idle' });
+  if (lesson) {
+   step = 0;
+   saveDraft();
+  }
  };
  form.oninput = () => {
   if (result.state !== 'unavailable' && result.state !== 'idle') report({ state: 'idle' });
+  if (lesson) saveDraft();
  };
  return { paint(visible) {
   form.hidden = !visible;
@@ -168,13 +303,14 @@ const j04 = (() => {
    if (!el('stop').disabled) el('stop').click();
    return;
   }
-  put('instructions', 'Edit the comparison. The program prints the result of exceeds(spent, budget).|Измените сравнение. Программа выведет результат вызова exceeds(расходы, лимит).|Ändere den Vergleich. Das Programm gibt das Ergebnis von exceeds(Ausgaben, Budget) aus.');
-  put('spentLabel', 'Spent (cents)|Расходы (центы)|Ausgaben (Cent)');
-  put('budgetLabel', 'Budget (cents)|Лимит (центы)|Budget (Cent)');
-  put('stop', 'Stop|Стоп|Stopp');
-  put('reset', 'Reset|Сбросить|Zurücksetzen');
-  put('traceTitle', 'Guided trace · original example only|Разбор по шагам · только исходный пример|Schritt für Schritt · nur das Startbeispiel');
-  put('traceText', '750 + 250 = 1000. The starter checks 1000 >= 1000 and returns true. The expected warning is false. Your edits have not run.|750 + 250 = 1000. Исходный код проверяет 1000 >= 1000 и возвращает true. Ожидалось false. Ваши правки не запускались.|750 + 250 = 1000. Der Startcode prüft 1000 >= 1000 und gibt true zurück. Erwartet wird false. Deine Änderungen wurden nicht ausgeführt.');
+  if (lesson) showStep();
+  el('fileName').textContent = (lesson ? '' : task.id + '  /  ') + task.file;
+  put('instructions',lessonText.instructions);
+  inputs.forEach((field,i) => { field.previousElementSibling.textContent = say(task.inputs[i].label) });
+  put('stop',lessonText.stop);
+  put('reset',lessonText.reset);
+  put('traceTitle',lessonText.traceTitle);
+  el('traceText').textContent = task.steps.map(item => item.code + ' · ' + say(item.text)).join('\n');
   report(result);
  }};
 })();

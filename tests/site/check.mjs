@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { serve } from './serve.mjs';
+import { checkDefinitions, checkLesson, checkNavigation } from './lessons.mjs';
 
 const languages = [
   ['en', 'Java through finance', 'A transfer that survives a retry'],
@@ -34,7 +35,7 @@ async function check(page, base, lang, courseTitle, bankTitle) {
   await page.goto(entry);
   await verify(entry, courseTitle, 0);
   assert.equal(await page.locator('#number').innerText(), 'F01');
-  for (const asset of ['styles.css', 'cases.js', 'course.js']) {
+  for (const asset of ['styles.css', 'cases.js', 'lessons.js', 'course.js']) {
     assert.ok(loaded.has(base + asset), `Missing asset: ${base}${asset}`);
   }
 
@@ -69,8 +70,15 @@ try {
   for (const language of languages) {
     const page = await browser.newPage();
     await check(page, base, ...language);
+    if (language[0] === 'en') await checkDefinitions(page);
     await page.close();
+    for (const [profile, viewport] of [['desktop', { width: 1366, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+      const lesson = await browser.newPage({ viewport, isMobile: profile === 'phone', hasTouch: profile === 'phone' });
+      await checkLesson(lesson, base, language[0], profile);
+      await lesson.close();
+    }
   }
+  await checkNavigation(await browser.newPage(), base);
 } finally {
   server.close();
   await browser?.close();

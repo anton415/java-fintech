@@ -28,7 +28,7 @@ async function check(browser, phone) {
   // Measure the form submit through the DOM update, excluding Playwright polling and clicks.
   await page.evaluate(() => {
     const panel = document.querySelector('#console');
-    document.querySelector('#j04').addEventListener('submit', () => {
+    document.querySelector('#exercise').addEventListener('submit', () => {
       const start = performance.now();
       window.timing = {};
       const observer = new MutationObserver(() => {
