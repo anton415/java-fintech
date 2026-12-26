@@ -4,7 +4,10 @@ import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 
 const types = new Map([
-  ['index.html', 'text/html'],
+  ['practice.html', 'text/html'],
+  ['book/mark.svg', 'image/svg+xml'],
+  ['book/cover.webp', 'image/webp'],
+  ['book/navigation.css', 'text/css'],
   ['bank.html', 'text/html'],
   ['book/reading.css', 'text/css'],
   ['book/appearance.js', 'text/javascript'],
@@ -22,10 +25,16 @@ const types = new Map([
   ['java-worker.js', 'text/javascript'],
 ]);
 
+for (const language of ['', 'de/', 'ru/']) {
+  for (const section of ['', 'java-backend/', 'java-backend/zero/']) {
+    types.set(language + section + 'index.html', 'text/html');
+  }
+}
+
 export async function serve(port, root = resolve(import.meta.dirname, '../..')) {
   const server = createServer(async (request, response) => {
-    const route = /^\/java-fintech\/([^?]*)/.exec(request.url);
-    const file = route && (route[1] || 'index.html');
+    const route = /^\/fintech-from-zero\/([^?]*)/.exec(request.url);
+    const file = route && (route[1] === '' || route[1].endsWith('/') ? route[1] + 'index.html' : route[1]);
     if (!types.has(file)) return response.writeHead(404).end();
 
     try {
@@ -43,5 +52,5 @@ export async function serve(port, root = resolve(import.meta.dirname, '../..')) 
 
 if (import.meta.main) {
   await serve(8000);
-  console.log('Preview at http://127.0.0.1:8000/java-fintech/');
+  console.log('Preview at http://127.0.0.1:8000/fintech-from-zero/');
 }

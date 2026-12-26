@@ -9,7 +9,7 @@ const reference = await read('reference/BudgetAlert.java');
 const fixtures = (await read('cases.csv')).split(/\r?\n/).slice(1).map(row => row.split(','));
 const cdn = 'https://cdn.jsdelivr.net/npm/@browserrun/java@0.1.0/';
 const server = await serve(0);
-const url = `http://127.0.0.1:${server.address().port}/java-fintech/?lang=en&level=0&case=1`;
+const url = `http://127.0.0.1:${server.address().port}/fintech-from-zero/practice.html?lang=en&level=0&case=1`;
 
 async function check(browser, phone) {
   const page = await browser.newPage(phone || { viewport: { width: 1366, height: 900 } });

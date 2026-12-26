@@ -5,11 +5,13 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Сначала поздороваемся на Java, затем напечатаем строку чека. Что попадёт на экран и кто посчитает остаток?">
-  <title>Hello, Money! — Java in Fintech</title>
+  <title>Hello, Money! — Fintech from Zero</title>
   <link rel="alternate" hreflang="ru" href="./ru.html">
   <link rel="alternate" hreflang="en" href="./en.html">
   <link rel="alternate" hreflang="de" href="./de.html">
+  <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../navigation.css">
   <script defer src="../appearance.js"></script>
 </head>
 <body id="top">
@@ -27,19 +29,23 @@
     </defs>
   </svg>
   <header class="masthead">
-    <strong lang="en">Java in Fintech</strong>
-    <nav aria-label="Язык книги">
-      <a href="./ru.html" lang="ru" hreflang="ru" aria-current="page">Русский</a>
-      <a href="./en.html" lang="en" hreflang="en">English</a>
-      <a href="./de.html" lang="de" hreflang="de">Deutsch</a>
+    <a class="wordmark" lang="en" href="../../ru/"><img src="../mark.svg" width="38" height="38" alt="">Fintech from Zero</a>
+    <nav class="languages" aria-label="Язык">
+      <a href="./en.html" lang="en" hreflang="en" aria-label="English"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
+      <a href="./ru.html" lang="ru" hreflang="ru" aria-label="Русский" aria-current="page"><span>Русский</span><abbr aria-hidden="true">RU</abbr></a>
+      <a href="./de.html" lang="de" hreflang="de" aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
     </nav>
     <fieldset class="appearance">
       <legend>Тема оформления</legend>
-      <label><input type="radio" name="theme-ru" value="system" checked><span>Авто</span></label>
-        <label><input type="radio" name="theme-ru" value="light"><span>Светлая</span></label>
-        <label><input type="radio" name="theme-ru" value="dark"><span>Тёмная</span></label>
+      <label title="Авто"><input type="radio" name="theme-ru" value="system" checked><span>Авто</span></label>
+      <label title="Светлая"><input type="radio" name="theme-ru" value="light"><span>Светлая</span></label>
+      <label title="Тёмная"><input type="radio" name="theme-ru" value="dark"><span>Тёмная</span></label>
     </fieldset>
   </header>
+  <nav class="crumbs" aria-label="Путь к странице">
+    <a href="../../ru/">Главная</a><span aria-hidden="true">/</span><a href="../../ru/java-backend/">Бэкенд-разработчик на Java</a><span aria-hidden="true">/</span><a href="../../ru/java-backend/zero/">С нуля</a>
+    <span aria-hidden="true">/</span><span aria-current="page">Hello, Money!</span>
+  </nav>
   <main>
     <article>
       <header class="opening">
@@ -178,11 +184,8 @@
     </article>
   </main>
   <footer>
+    <a href="../../ru/java-backend/zero/">← Все уроки</a>
     <a href="#top">↑ К началу</a>
-    <nav aria-label="Другие разделы Java in Fintech">
-      <a href="../../index.html?lang=ru&amp;level=0&amp;case=1">Финансовые задачи</a>
-      <a href="../../bank.html?lang=ru&amp;level=0" lang="en">Practice Bank</a>
-    </nav>
   </footer>
 </body>
 </html>

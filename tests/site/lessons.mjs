@@ -61,7 +61,7 @@ export async function checkLesson(page, base, lang, profile) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(5000);
-  const url = locale => base + `?lang=${locale}&level=0&lesson=J04`;
+  const url = locale => base + `practice.html?lang=${locale}&level=0&lesson=J04`;
   const other = { en: 'ru', ru: 'de', de: 'en' }[lang];
   const code = page.locator('#code');
   const starter = await readFile(new URL('../j04/starter/BudgetAlert.java', import.meta.url), 'utf8');
@@ -130,7 +130,7 @@ export async function checkLesson(page, base, lang, profile) {
   assert.ok(await next.isEnabled());
   if (!(await page.isVisible('#levels'))) await page.click('#pathTitle');
   await page.locator('#levels button').nth(2).click();
-  assert.equal(page.url(), base + `?lang=${lang}&level=2&lesson=J04`);
+  assert.equal(page.url(), base + `practice.html?lang=${lang}&level=2&lesson=J04`);
   await page.click('#project');
   assert.equal(page.url(), base + `bank.html?lang=${lang}&level=2`);
   await page.goBack();
@@ -149,13 +149,13 @@ export async function checkNavigation(page, base) {
     `;
     await route.fulfill({ response, body });
   });
-  await page.goto(base + '?lang=en&level=0&lesson=J04');
+  await page.goto(base + 'practice.html?lang=en&level=0&lesson=J04');
   await page.click('#nextLesson');
   assert.match(page.url(), /lesson=J06$/);
   assert.ok(await page.isHidden('#project'));
   await page.click('#previousLesson');
   assert.match(page.url(), /lesson=J04$/);
-  await page.goto(base + '?lang=en&level=0&lesson=J05');
+  await page.goto(base + 'practice.html?lang=en&level=0&lesson=J05');
   assert.ok(await page.isHidden('#lessonIntro'));
   assert.equal(await page.innerText('#number'), 'F01');
   console.log('PASS previous and next skip planned topics, unavailable URLs fall back to cases');

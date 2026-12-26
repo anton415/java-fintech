@@ -1,3 +1,4 @@
+import { checkPath, checkBookmarks } from './navigation.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { checkChapter, checkAppearance } from './book.mjs';
@@ -11,8 +12,8 @@ const languages = [
 ];
 
 async function check(page, base, lang, courseTitle, bankTitle) {
-  const entry = base + `?lang=${lang}&level=0&case=1`;
-  const course = base + `?lang=${lang}&level=2&case=6`;
+  const entry = base + `practice.html?lang=${lang}&level=0&case=1`;
+  const course = base + `practice.html?lang=${lang}&level=2&case=6`;
   const bank = base + `bank.html?lang=${lang}&level=2`;
   const errors = [];
   const loaded = new Set();
@@ -57,17 +58,18 @@ async function check(page, base, lang, courseTitle, bankTitle) {
 
   // Saved preferences could mask missing parameters on the return link.
   const back = page.locator('#back');
-  assert.equal(await back.evaluate(link => link.href), base + `?lang=${lang}&level=2`);
+  assert.equal(await back.evaluate(link => link.href), base + `practice.html?lang=${lang}&level=2`);
   await back.click();
   await verify(course, courseTitle, 2);
   console.log(`PASS ${lang}: ${entry} → ${course} ⇄ ${bank}`);
 }
 
 const server = await serve(0, process.argv[2]);
-const base = `http://127.0.0.1:${server.address().port}/java-fintech/`;
+const base = `http://127.0.0.1:${server.address().port}/fintech-from-zero/`;
 let browser;
 try {
   browser = await chromium.launch();
+  await checkBookmarks(await browser.newPage(), base);
   const appearance = await browser.newPage({ viewport: { width: 320, height: 800 } });
   await checkAppearance(appearance, base);
   await appearance.close();
@@ -78,12 +80,18 @@ try {
     await page.close();
     for (const [profile, viewport] of [['desktop', { width: 1366, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
       const chapter = await browser.newPage({ viewport, javaScriptEnabled: false });
+      await checkPath(chapter, base, language[0]);
       await checkChapter(chapter, base, language[0]);
       await chapter.close();
       const lesson = await browser.newPage({ viewport, isMobile: profile === 'phone', hasTouch: profile === 'phone' });
       await checkLesson(lesson, base, language[0], profile);
       await lesson.close();
     }
+  }
+  for (const [lang] of languages) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 720 } });
+    await checkPath(phone, base, lang, true);
+    await phone.close();
   }
   await checkNavigation(await browser.newPage(), base);
 } finally {

@@ -60,7 +60,7 @@ footer{padding:18px 4px 28px;display:flex;justify-content:space-between;gap:14px
 <header><div class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M8 13 18 7l10 6M10 26h16M12 16v7m6-7v7m6-7v7" stroke="#dcf9bc" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Practice Bank</div>
 <select id="lang" aria-label="Language · Язык · Sprache"><option value="0">English</option><option value="1">Русский</option><option value="2">Deutsch</option></select></header>
 <main>
-<a id="back" style="color:var(--pine);display:inline-block;margin-bottom:16px;font-weight:600" href="./">← Java in Fintech</a>
+<a id="back" style="color:var(--pine);display:inline-block;margin-bottom:16px;font-weight:600" href="./">← Fintech from Zero</a>
 <nav id="levels"></nav>
 <section class="hero"><div class="meta" id="track"></div><h1 id="heading"></h1><p id="lede"></p><div id="flow"></div></section>
 <div class="grid">
@@ -152,7 +152,8 @@ function update(){
 }
 function paint(){
  const data=text[locale], t=data[1], r=data[level+2];
- by('back').href='./?lang='+['en','ru','de'][locale]+'&level='+level;
+ by('back').href='./practice.html?lang='+['en','ru','de'][locale]+'&level='+level;
+ set('back', ['← Finance cases', '← Финансовые задачи', '← Finanzfälle'][locale]);
  try {localStorage.setItem('jf.language',['en','ru','de'][locale]);localStorage.setItem('jf.level',level)} catch {}
  document.documentElement.lang=['en','ru','de'][locale];document.title='Practice Bank · '+t[0];
  by('levels').setAttribute('aria-label',t[5]);
