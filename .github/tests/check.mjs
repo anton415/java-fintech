@@ -36,12 +36,16 @@ try {
         assert.equal(await page.locator('script,form,button,input,textarea,iframe,details').count(), 0);
         const parents = await visible.locator('.path a').evaluateAll(links => links.map(a => a.href));
         assert.deepEqual(parents, pages.slice(0, index).map((_, i) => url(i)));
-        assert.ok(await visible.locator('h1').innerText());
-        assert.ok(await visible.locator('p').first().innerText());
+        const empty = await visible.locator('h1,h2,h3,p,a,dt,dd,code,samp,strong').evaluateAll(elements =>
+          elements.filter(el => !el.textContent.trim()).map(el => el.outerHTML));
+        assert.deepEqual(empty, [], page.url());
+        const colors = new Set();
         for (const colorScheme of ['light', 'dark']) {
           await page.emulateMedia({ colorScheme });
+          colors.add(await page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor));
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
         }
+        assert.equal(colors.size, 2, 'The palette should follow the system setting');
         const other = { en: 'ru', ru: 'de', de: 'en' }[lang];
         await visible.locator(`[hreflang="${other}"]`).click();
         assert.equal(await visible.getAttribute('lang'), other);
