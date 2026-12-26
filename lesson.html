@@ -1,0 +1,103 @@
+---
+layout: reader
+section: lesson
+permalink: /book/hello-money/
+---
+{% for locale in site.data.locales.lesson %}
+  {% assign lang = locale[0] %}
+  {% assign text = locale[1] %}
+  <article id="{{ lang }}" lang="{{ lang }}">
+    {% include header.liquid %}
+    <p class="label">{{ text.lesson }}</p>
+    <h1 lang="en">{{ text.title }}</h1>
+    <p class="lead">{{ text.surprise }}</p>
+    <div class="example">
+      <strong class="tag">{{ text.greetingLabel }}</strong>
+      <code translate="no">System.out.println(<wbr>"Hello, Money");</code>
+      <strong class="tag">{{ text.screen }}</strong>
+      <samp translate="no">Hello, Money</samp>
+    </div>
+    <p>{{ text.intro }}</p>
+
+    <h2>{{ text.historyTitle }}</h2>
+    <p>{{ text.history }}</p>
+    <p class="fragments" translate="no"><code>hell</code> <code>o, w</code> <code>orld</code> <code>!</code> → <samp>hello, world!</samp></p>
+    <p>{{ text.pieces }}</p>
+    <p>{{ text.historyEnd }}</p>
+    <p>{{ text.why }}</p>
+    <p class="sources">{{ text.sources }} ·
+      <a lang="en" href="https://www.bell-labs.com/usr/dmr/www/btut.pdf#page=4">A Tutorial Introduction to the Language B</a> ·
+      <a lang="en" href="https://archive.computerhistory.org/resources/access/text/2024/05/102734492-05-0001-acc.pdf#page=7">The C Programming Language</a>
+    </p>
+
+    <h2>{{ text.readTitle }}</h2>
+    <p>{{ text.terms }}</p>
+    <p>{{ text.read }}</p>
+    <p>{{ text.bang }}</p>
+    <div class="example">
+      <strong class="tag">{{ text.source }}</strong>
+      <code translate="no">System.out.println(<wbr>"Hello, Money!");</code>
+      <strong class="tag">{{ text.output }}</strong>
+      <samp translate="no">Hello, Money!</samp>
+    </div>
+
+    <h2>{{ text.lunchTitle }}</h2>
+    <p>{{ text.story }}</p>
+    <p>{{ text.introLunch }}</p>
+    <div class="example">
+      <strong class="tag">{{ text.source }}</strong>
+      <code translate="no">System.out.println(<wbr>"<mark>{{ text.receipt }}</mark>");</code>
+      <strong class="tag">{{ text.output }}</strong>
+      <samp translate="no">{{ text.receipt }}</samp>
+    </div>
+    <p>{{ text.caption }}</p>
+    <p>{{ text.string }}</p>
+
+    <h3>{{ text.mathTitle }}</h3>
+    <p>{{ text.math }}</p>
+    <div class="example">
+      <strong class="tag">{{ text.source }}</strong>
+      <code translate="no">System.out.println(<wbr>"{{ text.expression }}");</code>
+      <strong class="tag">{{ text.output }}</strong>
+      <samp translate="no">{{ text.expression }}</samp>
+    </div>
+    <p>{{ text.mathWhy }}</p>
+    <h3>{{ text.priceTitle }}</h3>
+    <p>{{ text.price }}</p>
+
+    <h2>{{ text.wrongTitle }}</h2>
+    <p>{{ text.wrongItem }}</p>
+    <div class="example mistake">
+      <strong class="tag">{{ text.wrongLabel }}</strong>
+      <code translate="no">System.out.println(<wbr>"{{ text.coffee }}");</code>
+    </div>
+    <p>{{ text.wrongWhy }}</p>
+    <h3>{{ text.badTitle }}</h3>
+    <div class="example mistake">
+      <strong class="tag">{{ text.badLabel }}</strong>
+      <code translate="no">System.out.println(<wbr>"{{ text.receipt }});</code>
+    </div>
+    <p>{{ text.badWhy }}</p>
+
+    <h2>{{ text.setupTitle }}</h2>
+    <div class="example">
+      <strong class="tag" lang="en">Lunch.java · Java 21</strong>
+      <pre><code translate="no">public class Lunch {
+    public static void main(String[] args) {
+        System.out.println("Hello, Money");
+        System.out.println("{{ text.receipt }}");
+    }
+}</code></pre>
+      <strong class="tag">{{ text.output }}</strong>
+      <samp translate="no">Hello, Money<br>{{ text.receipt }}</samp>
+    </div>
+    <p>{{ text.whyLines }}</p>
+    <p>{{ text.setupText }}</p>
+    <h2>{{ text.next }}</h2>
+    <p>{{ text.bridge }}</p>
+    <footer>
+      <a href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">← {{ text.all }}</a>
+      <a href="#{{ lang }}">↑ {{ text.top }}</a>
+    </footer>
+  </article>
+{% endfor %}

@@ -1,0 +1,26 @@
+---
+layout: reader
+section: profession
+permalink: /java-backend/
+---
+{% for locale in site.data.locales.profession %}
+  {% assign lang = locale[0] %}
+  {% assign text = locale[1] %}
+  <article id="{{ lang }}" lang="{{ lang }}">
+    {% include header.liquid %}
+    <p class="label">{{ text.profession }}</p>
+    <h1>{{ text.title }}</h1>
+    <p class="lead">{{ text.description }}</p>
+
+    <h2>{{ text.levels }}</h2>
+    <a class="next" href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">{{ site.data.locales.level[lang].title }}</a>
+    <p>{{ text.beginner }}</p>
+
+    <h2>{{ text.later }}</h2>
+    <dl>
+      {% for level in text.planned %}
+        <div><dt>{{ level.name }}</dt><dd>{{ level.topic }}</dd></div>
+      {% endfor %}
+    </dl>
+  </article>
+{% endfor %}

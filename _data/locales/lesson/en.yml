@@ -1,0 +1,46 @@
+lesson: Lesson 1
+title: Hello, Money!
+description: Start with a Java greeting, then print a line on a receipt. What appears on the screen, and who works out what’s left?
+greetingLabel: Java instruction
+screen: On the screen
+surprise: The title ends with an exclamation point. Why is it missing from the screen?
+intro: The screen shows exactly what’s between the double quotes, including the space after the comma. There’s no exclamation point inside the quotes, so none appears on the screen.
+historyTitle: The story of “Hello, World!”
+history: In the early 1970s, Brian Kernighan wrote a guide to a programming language called B at Bell Labs. In one example, the computer put a greeting together a few characters at a time.
+pieces: The space after the comma in the second piece keeps the two words apart on the screen.
+historyEnd: In 1978, Kernighan and Dennis Ritchie invited readers of <em>The C Programming Language</em> to start with a program that prints <code>hello, world</code>. The greeting became a tradition.
+why: Once you see the greeting, you know the program ran and where to look for the result. In this book we’re learning Java through everyday purchases, so we swapped <code>World</code> for <code>Money</code>.
+readTitle: How to read the instruction
+terms: A <strong>program</strong> is a set of instructions for a computer. Instructions written in a programming language are called <strong>code</strong>. What the program displays is its <strong>output</strong>.
+read: Read <code>System.out.println</code> as “show this, then move to the next line.” The parentheses hold what to show. The semicolon <code>;</code> ends the instruction.
+bang: Let’s put that exclamation point back. It goes right after <code>Money</code>, inside the closing quote.
+sources: Original texts
+lunchTitle: What’s on the receipt?
+story: You’ve set aside <strong>$10</strong> for lunch. That’s your budget. You pick a <strong>$7.50</strong> sandwich and tap your card. The register whirs. Out comes a receipt.
+introLunch: The register already knows the item and its price. To print a receipt line, the same instruction takes the name and price in place of the greeting.
+source: Java code
+output: Output
+receipt: Sandwich $7.50
+coffee: Coffee $7.50
+expression: 10.00 - 7.50
+caption: The receipt includes the space, the dollar sign and the zero at the end. The quotes stay in the code.
+string: A sequence of characters is called a <strong>string</strong> (<code>String</code> in Java). Here the letters, space, dollar sign, digits and decimal point form one string. Even the digits in <code>7.50</code> are text.
+mathTitle: Who worked out the $2.50?
+math: Take $7.50 away from $10 and you have $2.50 left. We did that calculation ourselves. The program doesn’t even know our budget. What if we put the subtraction inside the quotes?
+mathWhy: Inside the quotes the minus sign is a character, just like the S in Sandwich. Java prints it. The subtraction never happens.
+priceTitle: Tomorrow’s special
+price: Tomorrow the menu price drops to $6.90. The instruction still prints <code>Sandwich $7.50</code>. The program sees the text in quotes. It can’t see the menu.
+wrongTitle: Who ordered coffee?
+wrongItem: You still have a sandwich on your tray. Someone changes only <code>Sandwich</code> to <code>Coffee</code> in the code.
+wrongLabel: Deliberate mistake · wrong item
+wrongWhy: You’ll see <code>Coffee $7.50</code>. The price stayed the same because we changed only the name. The instruction worked. To spot the mistake, compare the receipt with what’s on the tray.
+badTitle: What if one quote goes missing?
+badLabel: Deliberate mistake · missing closing quote
+badWhy: Java can see where the text starts. Without a closing quote after the price, it can’t tell where the text ends. This version won’t run, so there’s no receipt line.
+setupTitle: Two instructions in one program
+setupText: A <strong>class</strong> groups code under a name, here <code>Lunch</code>. Java starts this program at <code>main</code>. The braces <code>{ }</code> mark the boundaries of each group. You can leave the other words as they are for now.
+whyLines: Each <code>println</code> ends its line. That puts the purchase just below the greeting.
+next: How much money do I have?
+bridge: We want <strong>Practice Bank</strong>, our learning app, to show how much is left for lunch. First we’ll teach it to remember both the $10 budget and the $7.50 price.
+all: All lessons
+top: Back to top

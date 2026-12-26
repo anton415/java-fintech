@@ -1,0 +1,22 @@
+level: Level
+title: From zero
+heading: Your first financial application
+description: You have $10 for lunch. A sandwich costs $7.50. Start with a line on the receipt and learn how to build a simple budget assistant in Java.
+lessons: Lessons
+greeting: How a greeting on the screen becomes a line on a receipt.
+later: Upcoming lessons
+planned:
+- name: How much money do I have?
+  topic: Variables and units
+- name: Where did my money go?
+  topic: Addition and subtraction
+- name: Have I exceeded my budget?
+  topic: Comparisons and conditions
+- name: My first shopping list
+  topic: Arrays
+- name: How much did I spend this month?
+  topic: Loops
+- name: Let’s teach the bank a new trick
+  topic: Methods
+- name: My first budget assistant
+  topic: Putting it all together

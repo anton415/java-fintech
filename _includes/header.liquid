@@ -1,0 +1,21 @@
+{% assign home = site.data.locales.home[lang] %}
+<header>
+  <a class="brand" lang="en" href="{{ '/' | relative_url }}#{{ lang }}">Fintech from <em>Zero</em></a>
+  <nav class="languages" aria-label="{{ home.language }}">
+    {% assign codes = 'en ru de' | split: ' ' %}
+    {% for code in codes %}
+      <a lang="{{ code }}" hreflang="{{ code }}" href="#{{ code }}" aria-label="{{ site.data.locales.home[code].name }}"{% if code == lang %} aria-current="true"{% endif %}>{{ code | upcase }}</a>
+    {% endfor %}
+  </nav>
+</header>
+{% unless page.section == 'home' %}
+<nav class="path" aria-label="{{ home.path }}">
+  <a href="{{ '/' | relative_url }}#{{ lang }}">{{ home.title }}</a>
+  {% if page.section == 'level' or page.section == 'lesson' %}
+    <a href="{{ '/java-backend/' | relative_url }}#{{ lang }}">{{ site.data.locales.profession[lang].title }}</a>
+  {% endif %}
+  {% if page.section == 'lesson' %}
+    <a href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">{{ site.data.locales.level[lang].title }}</a>
+  {% endif %}
+</nav>
+{% endunless %}

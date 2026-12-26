@@ -1,0 +1,46 @@
+lesson: Lektion 1
+title: Hello, Money!
+description: Begrüße die Welt mit Java und gib eine Zeile für den Kassenbon aus. Was erscheint auf dem Bildschirm? Wer rechnet den Rest aus?
+greetingLabel: Anweisung in Java
+screen: Auf dem Bildschirm
+surprise: Im Titel steht ein Ausrufezeichen. Warum fehlt es auf dem Bildschirm?
+intro: Auf dem Bildschirm steht genau der Text zwischen den doppelten Anführungszeichen. Sogar das Leerzeichen nach dem Komma stimmt überein. Das Ausrufezeichen fehlt im Text, also erscheint es auch nicht auf dem Bildschirm.
+historyTitle: Die Geschichte von „Hello, World!“
+history: "„Hello, World!“ heißt auf Deutsch „Hallo, Welt!“. Anfang der 1970er-Jahre schrieb Brian Kernighan bei Bell Labs eine Einführung in die Programmiersprache B. In einem Beispiel setzte der Computer einen Gruß aus mehreren Teilen zusammen."
+pieces: Das Leerzeichen nach dem Komma im zweiten Teil trennt die beiden Wörter.
+historyEnd: 1978 schlugen Kernighan und Dennis Ritchie in ihrem Buch <em>The C Programming Language</em> vor, mit einem Programm zu beginnen, das <code>hello, world</code> ausgibt. Der Gruß wurde zur Tradition.
+why: Wenn der Gruß erscheint, weißt du, dass dein Programm läuft und wo du das Ergebnis findest. Weil wir Java am Beispiel von Geld lernen, wird aus <code>World</code> („Welt“) bei uns <code>Money</code> („Geld“).
+readTitle: So liest du die Anweisung
+terms: Ein <strong>Programm</strong> besteht aus Anweisungen für den Computer. Die in einer Programmiersprache geschriebenen Anweisungen heißen <strong>Code</strong>. Was das Programm anzeigt, ist die <strong>Ausgabe</strong>.
+read: Lies <code>System.out.println</code> als „Zeige das an und wechsle dann in die nächste Zeile.“ In den runden Klammern steht, was angezeigt wird. Das Semikolon <code>;</code> beendet die Anweisung.
+bang: Setzen wir das Ausrufezeichen direkt hinter <code>Money</code>, noch vor das schließende Anführungszeichen.
+sources: Originaltexte
+lunchTitle: Was steht auf dem Bon?
+story: Fürs Mittagessen hast du <strong>10 €</strong> eingeplant. Das ist dein Budget. Du nimmst ein Sandwich für <strong>7,50 €</strong> und zahlst mit Karte. Die Kasse surrt, der Bon kommt heraus.
+introLunch: Die Kasse kennt den Artikel und den Preis. In derselben Anweisung stehen jetzt der Name und der Preis des Sandwichs statt des Grußes in den Anführungszeichen.
+source: Java-Code
+output: Ausgabe
+receipt: Sandwich 7,50 €
+coffee: Kaffee 7,50 €
+expression: 10,00 - 7,50
+caption: Sogar die Leerzeichen, das Komma und das Eurozeichen stehen auf dem Bon. Die Anführungszeichen bleiben im Code.
+string: Eine Folge von Zeichen heißt <strong>Zeichenkette</strong> (in Java <code>String</code>). Buchstaben, Leerzeichen, Ziffern, Komma und Eurozeichen bilden eine Zeichenkette. Auch <code>7,50</code> ist hier Text.
+mathTitle: Wer hat die 2,50 € ausgerechnet?
+math: Von 10 € bleiben nach dem Kauf für 7,50 € noch 2,50 € übrig. Das haben wir ausgerechnet. Das Programm kennt unser Budget noch gar nicht. Was passiert, wenn die Rechnung in Anführungszeichen steht?
+mathWhy: Das Minuszeichen ist Text wie das S in Sandwich. Java zeigt es an und zieht nichts ab.
+priceTitle: Morgen im Angebot
+price: Auf der Karte kostet das Sandwich jetzt 6,90 €. Der Bon zeigt weiter <code>Sandwich 7,50 €</code>. Das Programm kennt die Speisekarte nicht. Es zeigt den Text zwischen den Anführungszeichen an.
+wrongTitle: Wer hat Kaffee bestellt?
+wrongItem: Auf deinem Tablett liegt ein Sandwich. Im Code steht jetzt <code>Kaffee</code> statt <code>Sandwich</code>.
+wrongLabel: Absichtlicher Fehler · falscher Artikel
+wrongWhy: Auf dem Bon steht <code>Kaffee 7,50 €</code>. Nur der Name hat sich geändert, der Preis ist gleich geblieben. Java führt die Anweisung aus. Den Fehler erkennst du beim Blick aufs Tablett.
+badTitle: Und ohne das zweite Anführungszeichen?
+badLabel: Absichtlicher Fehler · am Ende fehlt ein Anführungszeichen
+badWhy: Ohne das zweite Anführungszeichen nach dem Eurozeichen erkennt Java das Ende des Textes nicht. Das Programm startet nicht. Auf dem Bon erscheint keine Zeile.
+setupTitle: Zwei Anweisungen in einem Programm
+setupText: Die <strong>Klasse</strong> <code>Lunch</code> („Mittagessen“) bündelt Code unter einem Namen. Java beginnt bei <code>main</code>. Die Klammern <code>{ }</code> zeigen, was zusammengehört. Den Rest lassen wir erst einmal so stehen.
+whyLines: Weil <code>println</code> die Zeile nach der Ausgabe beendet, steht der Einkauf unter dem Gruß.
+next: Wie viel Geld habe ich?
+bridge: Unsere Übungsapp <strong>Practice Bank</strong> soll zeigen, wie viel Geld fürs Mittagessen übrig bleibt. Zuerst muss sie sich das Budget von 10 € und den Preis von 7,50 € merken.
+all: Alle Lektionen
+top: Nach oben

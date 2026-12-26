@@ -1,0 +1,25 @@
+name: Deutsch
+language: Sprache
+path: Seitenpfad
+title: Startseite
+intro: Wie Banksoftware funktioniert
+description: Du hältst deine Karte ans Lesegerät und bezahlst dein Mittagessen. Was passiert dann? Entdecke an einem Einkauf, wie Banksoftware funktioniert.
+professions: Berufe im Fintech-Bereich
+backend: Das Backend erfasst den Einkauf und berechnet, wie viel vom Mittagsbudget übrig ist.
+other: Ein Einkauf aus sieben Perspektiven
+team: Bei derselben Kartenzahlung stellt sich jedes Teammitglied eine andere Frage.
+roles:
+- name: Produktmanagement
+  question: Wann hilft eine Budgetwarnung?
+- name: Business-Analyse
+  question: Senken Rückerstattungen die Monatsausgaben?
+- name: Systemanalyse
+  question: Welche Antwort erhält die App, wenn das Budget genau aufgebraucht ist?
+- name: Produktdesign
+  question: Wie zeigt die Meldung, dass die Zahlung erfolgreich war?
+- name: Frontend-Entwicklung
+  question: Wie passt der Bon auf einen kleinen Bildschirm?
+- name: Datenbankentwicklung
+  question: Wie finden wir alle Einkäufe dieses Monats?
+- name: Qualitätssicherung
+  question: Erscheint die Warnung einen Cent über dem Budget?
