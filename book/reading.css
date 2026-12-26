@@ -1,6 +1,6 @@
 /* Each foreground and the surface beneath it switch together. */
 :root {
-  --page: #fffdf6;
+  --page: #ffffff;
   --ink: #153833;
   --green: #006451;
   --muted: #465e58;
@@ -29,7 +29,7 @@
 @supports (color: light-dark(black, white)) and selector(:has(input:checked)) {
   :root {
     color-scheme: light dark;
-    --page: light-dark(#fffdf6, #101c1b);
+    --page: light-dark(#ffffff, #101c1b);
     --ink: light-dark(#153833, #e6efe9);
     --green: light-dark(#006451, #8ee3bf);
     --muted: light-dark(#465e58, #b6ccc2);
