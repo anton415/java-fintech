@@ -6,6 +6,14 @@ import { resolve } from 'node:path';
 const types = new Map([
   ['index.html', 'text/html'],
   ['bank.html', 'text/html'],
+  ['book/reading.css', 'text/css'],
+  ['book/appearance.js', 'text/javascript'],
+  ['book/hello-money/en.html', 'text/html'],
+  ['book/hello-money/ru.html', 'text/html'],
+  ['book/hello-money/de.html', 'text/html'],
+  ['book/hello-money/sandwich.webp', 'image/webp'],
+  ['book/hello-money/coffee.webp', 'image/webp'],
+  ['book/hello-money/terminal.webp', 'image/webp'],
   ['styles.css', 'text/css'],
   ['cases.js', 'text/javascript'],
   ['lessons.js', 'text/javascript'],
@@ -22,7 +30,8 @@ export async function serve(port, root = resolve(import.meta.dirname, '../..')) 
 
     try {
       const body = await readFile(resolve(root, file));
-      response.writeHead(200, { 'Content-Type': types.get(file) + '; charset=utf-8' }).end(body);
+      const type = types.get(file);
+      response.writeHead(200, { 'Content-Type': type.startsWith('text/') ? type + '; charset=utf-8' : type }).end(body);
     } catch (error) {
       response.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
     }

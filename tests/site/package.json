@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test": "node check.mjs"
+    "test": "node --test appearance.test.mjs && node check.mjs"
   },
   "devDependencies": {
     "playwright": "1.60.0"

@@ -15,7 +15,7 @@ function validate({ lessonPath, lessonText, glossary }) {
   const earlier = new Set();
   for (const lesson of lessonPath) {
     const { id, prerequisites = [] } = lesson;
-    assert.match(id, /^J0[1-8]$/);
+    assert.match(id, /^J[0-9]+$/);
     assert.ok(!earlier.has(id), `Duplicate lesson: ${id}`);
     translated(id + '.title', lesson.title);
     // A prerequisite must be a known earlier topic, even when it is still planned.
@@ -74,8 +74,11 @@ export async function checkLesson(page, base, lang, profile) {
     en: 'Compare amounts', ru: 'Сравнение сумм', de: 'Beträge vergleichen',
   }[lang]);
   assert.equal(await code.inputValue(), starter.trim());
-  assert.equal(await page.locator('#path li').count(), 8);
-  assert.deepEqual(await page.locator('#path a').evaluateAll(links => links.map(a => a.href)), [url(lang)]);
+  assert.equal(await page.locator('#path li').count(), await page.evaluate(() => lessonPath.length));
+  assert.doesNotMatch(await page.locator('#path').textContent(), /\bJ[0-9]+\b/);
+  const chapter = base + `book/hello-money/${lang}.html`;
+  assert.equal(await page.locator('#book').evaluate(link => link.href), chapter);
+  assert.deepEqual(await page.locator('#path a').evaluateAll(links => links.map(a => a.href)), [chapter, url(lang)]);
   assert.ok(await page.isHidden('#nextLesson'));
   assert.ok(await fits());
   if (process.env.LESSON_PREVIEWS) {

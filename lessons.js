@@ -1,6 +1,6 @@
-// The order is the learning path. Planned topics have titles, but no lesson URL.
+// A planned exercise can already have a separate, readable book chapter.
 const lessonPath = [
- { id: 'J01', title: 'Print a result|Вывод результата|Ausgabe', planned: true },
+ { id: 'J01', title: 'Hello, Money!|Hello, Money!|Hello, Money!', planned: true, chapter: './book/hello-money/' },
  { id: 'J02', title: 'Store an amount|Сумма в переменной|Beträge speichern', planned: true },
  { id: 'J03', title: 'Add expenses|Сложение расходов|Ausgaben addieren', planned: true },
  {
