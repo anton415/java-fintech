@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { checkChapter, checkAppearance } from './book.mjs';
 import { serve } from './serve.mjs';
 import { checkDefinitions, checkLesson, checkNavigation } from './lessons.mjs';
 
@@ -67,12 +68,18 @@ const base = `http://127.0.0.1:${server.address().port}/java-fintech/`;
 let browser;
 try {
   browser = await chromium.launch();
+  const appearance = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  await checkAppearance(appearance, base);
+  await appearance.close();
   for (const language of languages) {
     const page = await browser.newPage();
     await check(page, base, ...language);
     if (language[0] === 'en') await checkDefinitions(page);
     await page.close();
     for (const [profile, viewport] of [['desktop', { width: 1366, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+      const chapter = await browser.newPage({ viewport, javaScriptEnabled: false });
+      await checkChapter(chapter, base, language[0]);
+      await chapter.close();
       const lesson = await browser.newPage({ viewport, isMobile: profile === 'phone', hasTouch: profile === 'phone' });
       await checkLesson(lesson, base, language[0], profile);
       await lesson.close();

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Start with a Java greeting, then print a line on a receipt. What appears on the screen, and who works out what’s left?">
+  <title>Hello, Money! — Java in Fintech</title>
+  <link rel="alternate" hreflang="ru" href="./ru.html">
+  <link rel="alternate" hreflang="en" href="./en.html">
+  <link rel="alternate" hreflang="de" href="./de.html">
+  <link rel="stylesheet" href="../reading.css">
+  <script defer src="../appearance.js"></script>
+</head>
+<body id="top">
+  <svg class="cutouts" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <clipPath id="frame-terminal-en" clipPathUnits="objectBoundingBox">
+        <path clip-rule="evenodd" transform="scale(0.0010416667 0.0015625000)" d="M 172 307 Q 179 289 201 201 L 142 189 Q 133 184 144 157 L 174 163 L 159 131 Q 159 121 184 108 L 216 150 L 237 93 Q 250 51 292 37 C 402 -7 513 -7 667 23 C 760 40 791 60 800 125 Q 817 213 824 330 C 917 343 930 413 855 430 Q 843 431 841 449 Q 833 469 805 476 L 818 511 Q 812 532 776 543 L 647 611 Q 577 644 496 640 C 356 631 164 606 91 591 Q 67 587 74 560 Q 24 516 74 441 Q 159 340 172 307 Z M 821 372 Q 816 404 803 430 Q 805 432 808 419 Q 814 397 859 388 Q 849 376 821 372 Z"/>
+      </clipPath>
+      <clipPath id="frame-sandwich-en" clipPathUnits="objectBoundingBox">
+        <path clip-rule="evenodd" transform="scale(0.0010416667 0.0015625000)" d="M 18 510 L 1 429 Q 31 348 33 326 Q 13 277 29 253 L 86 149 Q 93 141 103 146 L 143 163 L 202 49 Q 224 7 284 18 L 633 125 Q 732 73 755 92 Q 801 157 842 244 L 921 266 Q 975 290 938 380 L 916 391 Q 976 450 955 468 L 938 484 Q 947 503 904 516 L 773 603 Q 768 607 733 601 C 605 565 557 646 448 621 Q 256 569 199 625 L 95 611 L 9 583 Q -4 578 1 553 Z"/>
+      </clipPath>
+      <clipPath id="frame-coffee-en" clipPathUnits="objectBoundingBox">
+        <path clip-rule="evenodd" transform="scale(0.0022727273 0.0022727273)" d="M 206 111 C 152 98 161 59 201 42 Q 229 22 191 29 C 190 -5 246 0 247 41 C 286 39 295 76 251 92 Q 232 100 236 110 Q 296 113 311 164 C 386 149 401 227 352 267 Q 389 309 356 356 L 393 378 L 300 430 L 152 422 L 68 408 L 88 392 C 9 331 36 262 100 234 C 69 145 146 110 206 111 Z M 197 72 Q 208 62 224 58 Q 242 45 248 61 Q 216 69 215 96 Q 195 92 197 72 Z M 310 242 Q 344 223 326 217 Q 318 215 310 242 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <strong lang="en">Java in Fintech</strong>
+    <nav aria-label="Reading language">
+      <a href="./ru.html" lang="ru" hreflang="ru">Русский</a>
+      <a href="./en.html" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="./de.html" lang="de" hreflang="de">Deutsch</a>
+    </nav>
+    <fieldset class="appearance">
+      <legend>Reading theme</legend>
+      <label><input type="radio" name="theme-en" value="system" checked><span>System</span></label>
+        <label><input type="radio" name="theme-en" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme-en" value="dark"><span>Dark</span></label>
+    </fieldset>
+  </header>
+  <main>
+    <article>
+      <header class="opening">
+        <div>
+          <h1 lang="en">Hello, <em>Money!</em></h1>
+          <div class="greeting">
+            <strong class="tag">Java instruction</strong>
+            <code translate="no">System.out.println(<wbr>"Hello, Money");</code>
+            <strong class="tag">On the screen</strong>
+            <samp translate="no">Hello, Money</samp>
+          </div>
+          <p class="question">The title ends with an exclamation point. Why is it missing from the screen?</p>
+        </div>
+        <img style="clip-path: url(#frame-terminal-en)" src="./terminal.webp" width="960" height="640" alt="A block cursor glows on the green screen of a vintage computer terminal.">
+      </header>
+
+      <section>
+        <p>Compare the words on the screen with the text between the double quotes. Even the space after the comma matches. There’s no exclamation point inside the quotes, so none appears on the screen.</p>
+        <h2>The story of “Hello, World!”</h2>
+        <p>In the early 1970s, Brian Kernighan wrote a guide to a programming language called B at Bell Labs. In one example, the computer put a greeting together a few characters at a time.</p>
+        <figure class="history">
+          <div class="fragments" lang="en" translate="no">
+            <div><span>hell</span><span>o, w</span><span>orld</span><span>!</span></div>
+            <span class="arrow" aria-hidden="true"></span>
+            <samp translate="no">hello, world!</samp>
+          </div>
+          <figcaption>Look at the second piece. The space after the comma is what keeps the two words apart on the screen.</figcaption>
+        </figure>
+        <p>In 1978, Kernighan and Dennis Ritchie invited readers of <em>The C Programming Language</em> to start with a program that prints <code translate="no">hello, world</code>. The greeting became a tradition.</p>
+        <p>Once you see the greeting, you know the program ran and where to look for the result. In this book we’re learning Java through everyday purchases, so we swapped <code translate="no">World</code> for <code translate="no">Money</code>.</p>
+        <div class="sources">Original texts · <a lang="en" href="https://www.bell-labs.com/usr/dmr/www/btut.pdf#page=4">A Tutorial Introduction to the Language B</a> · <a lang="en" href="https://archive.computerhistory.org/resources/access/text/2024/05/102734492-05-0001-acc.pdf#page=7">The C Programming Language</a></div>
+      </section>
+
+      <section>
+        <h2>How to read the instruction</h2>
+        <p>A <strong>program</strong> is a set of instructions for a computer. Instructions written in a programming language are called <strong>code</strong>. What the program displays is its <strong>output</strong>.</p>
+        <p>Read <code translate="no">System.out.println</code> as “show this, then move to the next line.” The parentheses hold what to show. The semicolon <code translate="no">;</code> ends the instruction.</p>
+        <p>Let’s put that exclamation point back. It goes right after <code translate="no">Money</code>, inside the closing quote.</p>
+        <div class="pair">
+          <div><strong class="tag">Java code</strong><code translate="no">System.out.println(<wbr>"Hello, Money!");</code></div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div><strong class="tag">Output</strong><samp translate="no">Hello, Money!</samp></div>
+        </div>
+      </section>
+
+      <section class="lunch">
+        <div class="purchase">
+          <div>
+            <h2>What’s on the receipt?</h2>
+            <p>You’ve set aside <strong>$10</strong> for lunch. That’s your budget. You pick a <strong>$7.50</strong> sandwich and tap your card. The register whirs. Out comes a receipt.</p>
+            <p class="question">How could our greeting become a line on that receipt?</p>
+          </div>
+          <img style="clip-path: url(#frame-sandwich-en)" src="./sandwich.webp" width="960" height="640" alt="A toasted sandwich on checked paper beside a curling strip of receipt paper.">
+        </div>
+        <h3>Change just the text</h3>
+        <p>You’ve already paid. The register knows the item and its price. Our job is to print them. Imagine the screen is our receipt. Replace the greeting inside the quotes with the item and its price.</p>
+        <figure id="receipt">
+          <div class="comparison" role="group" aria-label="The Java instruction contains Sandwich $7.50 in double quotes. The receipt shows Sandwich $7.50 without the quotes.">
+            <div class="source">
+              <strong class="tag">Java code</strong>
+              <code translate="no">System.out.println(<wbr><span>"<u>Sandwich $7.50</u>");</span></code>
+              <span class="bracket">Text between the quotes</span>
+            </div>
+            <span class="arrow" aria-hidden="true"></span>
+            <div class="paper">
+              <strong class="tag">Output</strong>
+              <samp translate="no">Sandwich $7.50</samp>
+            </div>
+          </div>
+          <figcaption>The receipt includes the space, the dollar sign and the zero at the end. The quotes stay in the code.</figcaption>
+        </figure>
+        <p>A sequence of characters is called a <strong>string</strong> (<code translate="no">String</code> in Java). Here the letters, space, dollar sign, digits and decimal point form one string. Even the digits in <code translate="no">7.50</code> are text.</p>
+        <h3>Who worked out the $2.50?</h3>
+        <p>Take $7.50 away from $10 and you have $2.50 left. We did that calculation ourselves. The program doesn’t even know our budget. What if we put the subtraction inside the quotes?</p>
+        <div class="pair">
+          <div><strong class="tag">Java code</strong><code translate="no">System.out.println(<wbr>"10.00 - 7.50");</code></div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div><strong class="tag">Output</strong><samp translate="no">10.00 - 7.50</samp></div>
+        </div>
+        <p>Inside the quotes the minus sign is a character, just like the S in Sandwich. Java prints it. The subtraction never happens.</p>
+        <h3>Tomorrow’s special</h3>
+        <p>The menu price drops to $6.90. What does our original sandwich instruction print?</p>
+        <p>Still <code translate="no">Sandwich $7.50</code>. The program sees the text in quotes. It can’t see the menu.</p>
+      </section>
+
+      <section class="mistakes">
+        <div class="coffee">
+          <div>
+            <h2>Who ordered coffee?</h2>
+            <p>You still have a sandwich on your tray. Someone changes only <code translate="no">Sandwich</code> to <code translate="no">Coffee</code> in the code. <strong>What will you see on the receipt?</strong></p>
+          </div>
+          <img style="clip-path: url(#frame-coffee-en)" src="./coffee.webp" width="440" height="440" alt="A cup of coffee, the item mistakenly named on the receipt.">
+        </div>
+        <div class="example">
+          <strong class="tag">Deliberate mistake · wrong item</strong>
+          <code translate="no">System.out.println(<wbr>"Coffee $7.50");</code>
+        </div>
+        <p>You’ll see <code translate="no">Coffee $7.50</code>. The price stayed the same because we changed only the name. The instruction worked. To spot the mistake, compare the receipt with what’s on the tray.</p>
+        <h3>What if one quote goes missing?</h3>
+        <div class="example">
+          <strong class="tag">Deliberate mistake · missing closing quote</strong>
+          <code translate="no">System.out.println(<wbr>"Sandwich $7.50);</code>
+        </div>
+        <p>Java can see where the text starts. Without a closing quote after the price, it can’t tell where the text ends. This version won’t run, so there’s no receipt line.</p>
+      </section>
+
+      <section>
+        <h2>Two instructions in one program</h2>
+        <p>Can you spot both familiar instructions in the program below?</p>
+        <div class="program">
+          <strong class="tag" translate="no">Lunch.java · Java 21</strong>
+          <pre><code translate="no">public class Lunch {
+    public static void main(String[] args) {
+        <b>System.out.println(<wbr>"Hello, Money");</b>
+        <b>System.out.println(<wbr>"Sandwich $7.50");</b>
+    }
+}</code></pre>
+        </div>
+        <div class="result">
+          <strong class="tag">Output</strong>
+          <samp translate="no">Hello, Money
+Sandwich $7.50</samp>
+        </div>
+        <p>Each <code translate="no">println</code> ends its line. That puts the purchase just below the greeting.</p>
+        <p>A <strong>class</strong> groups code under a name, here <code translate="no">Lunch</code>. Java starts this program at <code translate="no">main</code>. The braces <code translate="no">{ }</code> mark the boundaries of each group. You can leave the other words as they are for now.</p>
+        <aside>
+          <h3>Want to run it yourself?</h3>
+          <p>If you have the Java Development Kit (JDK 21), save the full program as <code translate="no">Lunch.java</code>. Open a terminal in that folder and enter <code translate="no">java Lunch.java</code>. You can read on without installing anything.</p>
+        </aside>
+      </section>
+
+      <section class="next">
+        <h2>How much money do I have?</h2>
+        <p>We want <strong>Practice Bank</strong>, our learning app, to show how much is left for lunch. First we’ll teach it to remember both the $10 budget and the $7.50 price.</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <a href="#top">↑ Back to the top</a>
+    <nav aria-label="More from Java in Fintech">
+      <a href="../../index.html?lang=en&amp;level=0&amp;case=1">Finance cases</a>
+      <a href="../../bank.html?lang=en&amp;level=0" lang="en">Practice Bank</a>
+    </nav>
+  </footer>
+</body>
+</html>

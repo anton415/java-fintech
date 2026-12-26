@@ -28,6 +28,7 @@ const lesson = available.find(item => item.id === params.get('lesson'));
 const resume = available.find(item => item.id === read('lesson'));
 const route = (key, value, atLevel = level) => `?lang=${languages[lang]}&level=${atLevel}&${key}=${value}`;
 const lessonUrl = item => route('lesson', item.id);
+const chapterUrl = item => item.chapter + languages[lang] + '.html';
 const caseUrl = () => route('case', pick + 1);
 function setLevel(l){level=l;pick=ids(level)[0];answer=null;paint();el('levels').children[l].focus({preventScroll:true})}
 function paint(){
@@ -37,8 +38,10 @@ function paint(){
  if(!lesson)remember('case',pick+1);
  try{history.replaceState(null,'',lesson?lessonUrl(lesson):caseUrl())}catch{}
  el('lab').href='./bank.html?lang='+languages[lang]+'&level='+level;
+ el('book').href=chapterUrl(lessonPath.find(item => item.chapter));
+ put('book','Book|Книга|Buch');
  el('learn').href=lessonUrl(lesson||resume||available[0]);
- el('learn').textContent=!lesson&&resume?say(lessonText.resume)+' '+resume.id:say(lessonText.learn);
+ el('learn').textContent=!lesson&&resume?say(lessonText.resume)+' · '+say(resume.title):say(lessonText.learn);
  el('catalogue').href=caseUrl();put('catalogue',lessonText.catalogue);
  el(lesson?'learn':'catalogue').setAttribute('aria-current','page');
  el('pathlabel').textContent=say(lessonText.level);
@@ -115,23 +118,24 @@ function element(tag, text) {
 
 function paintLesson() {
  const t = lessonText;
- document.title = lesson.id + ' · ' + say(lesson.title) + ' — Java in Fintech';
+ document.title = say(lesson.title) + ' — Java in Fintech';
  put('pathTitle',t.path);
  put('currentLevel',stages[level]);
  put('planned',t.planned);
  el('path').replaceChildren(...lessonPath.map(item => {
   const row = document.createElement('li');
-  const entry = document.createElement(item.planned ? 'span' : 'a');
-  entry.append(element('b',item.id), say(item.title));
-  if (item.planned) entry.title = say(t.planned);
+  const entry = document.createElement(item.planned && !item.chapter ? 'span' : 'a');
+  entry.textContent = say(item.title);
+  if (item.chapter) entry.href = chapterUrl(item);
+  else if (item.planned) entry.title = say(t.planned);
   else entry.href = lessonUrl(item);
   if (item === lesson) entry.setAttribute('aria-current','page');
   row.append(entry);
   return row;
  }));
- el('lessonId').textContent = lesson.id + '  /  ' + say(t.path);
+ el('lessonId').textContent = say(t.path);
  el('prerequisites').textContent = lesson.prerequisites.length
-  ? say(t.prerequisite) + ' · ' + lesson.prerequisites.join(', ') : '';
+  ? say(t.prerequisite) + ' · ' + lesson.prerequisites.map(id => say(lessonPath.find(item => item.id === id).title)).join(', ') : '';
  put('lessonTitle',lesson.title);
  put('objective',lesson.objective);
  put('ruleLabel',t.rule);
@@ -163,11 +167,11 @@ function paintLesson() {
  const index = available.indexOf(lesson);
  const previous = available[index-1], next = available[index+1];
  el('previousLesson').href = previous ? lessonUrl(previous) : caseUrl();
- el('previousLesson').textContent = '← ' + (previous ? say(t.back) + ' · ' + previous.id : say(t.cases));
+ el('previousLesson').textContent = '← ' + (previous ? say(t.back) + ' · ' + say(previous.title) : say(t.cases));
  el('nextLesson').hidden = !next;
  if (next) {
   el('nextLesson').href = lessonUrl(next);
-  el('nextLesson').textContent = say(t.next) + ' · ' + next.id + ' →';
+  el('nextLesson').textContent = say(t.next) + ' · ' + say(next.title) + ' →';
  }
  el('relatedCase').hidden = !lesson.caseId;
  if (lesson.caseId) {
