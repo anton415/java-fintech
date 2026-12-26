@@ -58,6 +58,11 @@ export async function checkPath(page, base, lang, remember = false) {
     }
     if (index === 1) assert.equal(await page.locator('.later dt').count(), levels.length - 1);
     if (index === 2) {
+      // Local amounts must keep their currency symbols even on narrow screens.
+      if (lang !== 'en') {
+        const prices = await page.locator('.introduction .lead').textContent();
+        assert.equal(prices.match(/\d\u00a0[₽€]/g)?.length, 2);
+      }
       assert.equal(await page.locator('.later dt').count(), chapters.filter(c => !c.published).length);
       assert.equal(await page.locator('.entry').count(), chapters.filter(c => c.published).length);
     }
