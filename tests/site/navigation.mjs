@@ -62,6 +62,7 @@ export async function checkPath(page, base, lang, remember = false) {
       assert.equal(await page.locator('.entry').count(), chapters.filter(c => c.published).length);
     }
     await page.locator(`.languages [hreflang="${other}"]`).click();
+    await page.waitForURL(nextPath[index], { waitUntil: 'load' });
     assert.equal(page.url(), nextPath[index]);
     await page.reload();
     await fits();
@@ -74,6 +75,7 @@ export async function checkPath(page, base, lang, remember = false) {
   await page.locator('.crumbs a').last().click();
   assert.equal(page.url(), path[1]);
   await page.locator('.wordmark').click();
+  await page.waitForURL(path[0], { waitUntil: 'load' });
   assert.equal(page.url(), path[0]);
   assert.deepEqual(errors, []);
   page.off('response', track);

@@ -13,7 +13,7 @@ export async function checkChapter(page, base, lang) {
   const other = { en: 'ru', ru: 'de', de: 'en' }[lang];
   const errors = [];
   page.on('response', r => { if (!r.ok()) errors.push(r.url()); });
-  page.on('requestfailed', r => errors.push(r.url()));
+  page.on('requestfailed', r => errors.push(`${r.failure().errorText} ${r.url()}`));
   page.setDefaultTimeout(5000);
 
   await page.goto(url(lang));
@@ -58,6 +58,7 @@ export async function checkChapter(page, base, lang) {
   await checkPalettes(page);
   const nextLanguage = page.locator(`nav a[hreflang="${other}"]`);
   await nextLanguage.press('Enter');
+  await page.waitForURL(url(other), { waitUntil: 'load' });
   assert.equal(page.url(), url(other));
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('lang'), other);
