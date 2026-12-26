@@ -5,11 +5,13 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start with a Java greeting, then print a line on a receipt. What appears on the screen, and who works out what’s left?">
-  <title>Hello, Money! — Java in Fintech</title>
+  <title>Hello, Money! — Fintech from Zero</title>
   <link rel="alternate" hreflang="ru" href="./ru.html">
   <link rel="alternate" hreflang="en" href="./en.html">
   <link rel="alternate" hreflang="de" href="./de.html">
+  <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../navigation.css">
   <script defer src="../appearance.js"></script>
 </head>
 <body id="top">
@@ -27,19 +29,23 @@
     </defs>
   </svg>
   <header class="masthead">
-    <strong lang="en">Java in Fintech</strong>
-    <nav aria-label="Reading language">
-      <a href="./ru.html" lang="ru" hreflang="ru">Русский</a>
-      <a href="./en.html" lang="en" hreflang="en" aria-current="page">English</a>
-      <a href="./de.html" lang="de" hreflang="de">Deutsch</a>
+    <a class="wordmark" lang="en" href="../../"><img src="../mark.svg" width="38" height="38" alt="">Fintech from Zero</a>
+    <nav class="languages" aria-label="Language">
+      <a href="./en.html" lang="en" hreflang="en" aria-label="English" aria-current="page"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
+      <a href="./ru.html" lang="ru" hreflang="ru" aria-label="Русский"><span>Русский</span><abbr aria-hidden="true">RU</abbr></a>
+      <a href="./de.html" lang="de" hreflang="de" aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
     </nav>
     <fieldset class="appearance">
       <legend>Reading theme</legend>
-      <label><input type="radio" name="theme-en" value="system" checked><span>System</span></label>
-        <label><input type="radio" name="theme-en" value="light"><span>Light</span></label>
-        <label><input type="radio" name="theme-en" value="dark"><span>Dark</span></label>
+      <label title="System"><input type="radio" name="theme-en" value="system" checked><span>System</span></label>
+      <label title="Light"><input type="radio" name="theme-en" value="light"><span>Light</span></label>
+      <label title="Dark"><input type="radio" name="theme-en" value="dark"><span>Dark</span></label>
     </fieldset>
   </header>
+  <nav class="crumbs" aria-label="Breadcrumbs">
+    <a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../java-backend/">Java backend developer</a><span aria-hidden="true">/</span><a href="../../java-backend/zero/">From zero</a>
+    <span aria-hidden="true">/</span><span aria-current="page">Hello, Money!</span>
+  </nav>
   <main>
     <article>
       <header class="opening">
@@ -178,11 +184,8 @@ Sandwich $7.50</samp>
     </article>
   </main>
   <footer>
-    <a href="#top">↑ Back to the top</a>
-    <nav aria-label="More from Java in Fintech">
-      <a href="../../index.html?lang=en&amp;level=0&amp;case=1">Finance cases</a>
-      <a href="../../bank.html?lang=en&amp;level=0" lang="en">Practice Bank</a>
-    </nav>
+    <a href="../../java-backend/zero/">← All lessons</a>
+    <a href="#top">↑ Back to top</a>
   </footer>
 </body>
 </html>

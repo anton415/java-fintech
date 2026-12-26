@@ -34,6 +34,7 @@ function setLevel(l){level=l;pick=ids(level)[0];answer=null;paint();el('levels')
 function paint(){
  document.documentElement.lang=languages[lang];
  el('lang').value=languages[lang];
+ document.querySelector('.brand').href=lang?'./'+languages[lang]+'/':'./';
  remember('language',languages[lang]);remember('level',level);
  if(!lesson)remember('case',pick+1);
  try{history.replaceState(null,'',lesson?lessonUrl(lesson):caseUrl())}catch{}
@@ -118,7 +119,7 @@ function element(tag, text) {
 
 function paintLesson() {
  const t = lessonText;
- document.title = say(lesson.title) + ' — Java in Fintech';
+ document.title = say(lesson.title) + ' — Fintech from Zero';
  put('pathTitle',t.path);
  put('currentLevel',stages[level]);
  put('planned',t.planned);
