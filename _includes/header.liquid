@@ -1,10 +1,10 @@
-{% assign home = site.data.locales.home[lang] %}
+{% assign home = site.data.locales[lang].home %}
 <header class="masthead">
-  <a class="wordmark" lang="en" href="{{ '/' | relative_url }}#{{ lang }}"><img src="{{ '/assets/mark.svg' | relative_url }}" width="38" height="38" alt="">Fintech from Zero</a>
+  <a class="wordmark" lang="en" href="{{ '/' | relative_url }}#{{ lang }}"><img src="{{ '/assets/images/mark.svg' | relative_url }}" width="38" height="38" alt="">Fintech from Zero</a>
   <nav class="languages" aria-label="{{ home.language }}">
     {% assign codes = 'en ru de' | split: ' ' %}
     {% for code in codes %}
-      {% assign name = site.data.locales.home[code].name %}
+      {% assign name = site.data.locales[code].home.name %}
       <a lang="{{ code }}" hreflang="{{ code }}" href="#{{ code }}" aria-label="{{ name }}"{% if code == lang %} aria-current="page"{% endif %}><span>{{ name }}</span><abbr aria-hidden="true">{{ code | upcase }}</abbr></a>
     {% endfor %}
   </nav>
@@ -24,11 +24,11 @@
   <a href="{{ '/' | relative_url }}#{{ lang }}">{{ home.title }}</a>
   {% if page.section == 'level' or page.section == 'lesson' %}
     <span aria-hidden="true">/</span>
-    <a href="{{ '/java-backend/' | relative_url }}#{{ lang }}">{{ site.data.locales.profession[lang].title }}</a>
+    <a href="{{ '/java-backend/' | relative_url }}#{{ lang }}">{{ site.data.locales[lang].profession.title }}</a>
   {% endif %}
   {% if page.section == 'lesson' %}
     <span aria-hidden="true">/</span>
-    <a href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">{{ site.data.locales.level[lang].title }}</a>
+    <a href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">{{ site.data.locales[lang].level.title }}</a>
   {% endif %}
   <span aria-hidden="true">/</span><span aria-current="page">{{ text.title }}</span>
 </nav>

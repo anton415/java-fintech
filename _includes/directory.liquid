@@ -9,7 +9,7 @@
       {% endcase %}
     </svg>
     <span class="entry-copy">
-      <strong{% if include.target == 'lesson' %} lang="en"{% endif %}>{{ site.data.locales[include.target][lang].title }}</strong>
+      <strong{% if include.target == 'lesson' %} lang="en"{% endif %}>{{ site.data.locales[lang][include.target].title }}</strong>
       <span>{{ include.summary }}</span>
     </span>
     <span class="action">{{ text.action }}
@@ -36,6 +36,6 @@
   {% endif %}
 </section>
 <footer>
-  <span>{{ site.data.locales.home[lang].note }}</span>
-  <a href="https://github.com/anton415/fintech-from-zero">{{ site.data.locales.home[lang].project }} ↗</a>
+  <span>{{ site.data.locales[lang].home.note }}</span>
+  <a href="https://github.com/anton415/fintech-from-zero">{{ site.data.locales[lang].home.project }} ↗</a>
 </footer>

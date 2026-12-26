@@ -3,9 +3,9 @@ layout: reader
 section: home
 permalink: /
 ---
-{% for locale in site.data.locales.home %}
+{% for locale in site.data.locales %}
   {% assign lang = locale[0] %}
-  {% assign text = locale[1] %}
+  {% assign text = locale[1][page.section] %}
   <div class="edition" id="{{ lang }}" lang="{{ lang }}">
     {% include header.liquid %}
     <div class="cover">
@@ -14,7 +14,7 @@ permalink: /
         <h1 lang="en">Fintech <em>from <span>Zero</span></em></h1>
         <p class="lead">{{ text.description }}</p>
       </div>
-      <img src="{{ '/assets/cover.webp' | relative_url }}" width="1080" height="720" fetchpriority="high" alt="{{ text.cover | escape }}">
+      <img src="{{ '/assets/images/cover.webp' | relative_url }}" width="1080" height="720" fetchpriority="high" alt="{{ text.cover | escape }}">
     </div>
     {% include directory.liquid heading=text.professions target="profession" url="/java-backend/" summary=text.backend %}
   </div>

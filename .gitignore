@@ -1,0 +1,13 @@
+# Jekyll
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+/out/
+
+# macOS
+.DS_Store

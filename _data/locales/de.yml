@@ -1,0 +1,141 @@
+home:
+  name: Deutsch
+  language: Sprache
+  path: Seitenpfad
+  theme: Farbschema
+  themes:
+    system: System
+    light: Hell
+    dark: Dunkel
+  note: Lies ohne Anmeldung oder Installation.
+  project: Quellcode
+  title: Startseite
+  intro: Ein illustriertes Buch
+  description: Du hältst deine Karte ans Lesegerät und bezahlst dein Mittagessen. Was passiert dann? Entdecke an einem Einkauf, wie Banksoftware funktioniert.
+  cover: Ein Computer auf einem offenen Buch druckt einen Kassenbon. Daneben liegen Münzstapel.
+  professions: Wähle einen Beruf
+  backend: Das Backend erfasst den Einkauf und berechnet, wie viel vom Mittagsbudget übrig ist.
+  action: Zum Beruf
+  other: Weitere Berufe im Fintech-Bereich
+  team: Welche Fragen stellt sich der Rest des Teams bei diesem Einkauf? Für diese Berufe gibt es noch keine eigenen Lektionen.
+  roles:
+  - name: Produktmanagement
+    question: Wann hilft eine Budgetwarnung?
+  - name: Business-Analyse
+    question: Senken Rückerstattungen die Monatsausgaben?
+  - name: Systemanalyse
+    question: Welche Antwort erhält die App, wenn das Budget genau aufgebraucht ist?
+  - name: Produktdesign
+    question: Wie zeigt die Meldung, dass die Zahlung erfolgreich war?
+  - name: Frontend-Entwicklung
+    question: Wie passt der Bon auf einen kleinen Bildschirm?
+  - name: Datenbankentwicklung
+    question: Wie finden wir alle Einkäufe dieses Monats?
+  - name: Qualitätssicherung
+    question: Erscheint die Warnung einen Cent über dem Budget?
+
+profession:
+  profession: Beruf
+  title: Java-Backend-Entwicklung
+  description: Auf deinem Handy siehst du den Preis des Mittagessens. Im Hintergrund erfasst ein Java-Dienst den Einkauf und aktualisiert den Kontostand. Wir verfolgen die Zahlung bei unserer fiktiven Bank Practice Bank.
+  terminal: Ein alter Computer mit einem Cursor auf dem Bildschirm.
+  levels: Wähle eine Stufe
+  beginner: Die erste Zeile Java gibt einen Kassenbon aus. Danach geht es darum, wie das Programm das restliche Mittagsbudget berechnet.
+  action: Zu den Lektionen
+  later: Geplante Stufen
+  planned:
+  - name: Junior
+    topic: Wie Einkäufe auf dem Kontoauszug erscheinen.
+  - name: Middle
+    topic: Wie die Bank nach einer Zeitüberschreitung eine Überweisung wiederholt, ohne doppelt abzubuchen.
+  - name: Senior
+    topic: Wie Überweisungen weiterlaufen, wenn sich Benachrichtigungen und Berichte verspäten.
+  - name: Softwarearchitektur
+    topic: Welche Teile des Banksystems für die Zahlungsdaten zuständig sind.
+
+level:
+  level: Stufe
+  title: Einstieg
+  heading: Deine erste Finanzanwendung
+  description: Du hast 10 € fürs Mittagessen. Ein Sandwich kostet 7,50 €. Von der ersten Zeile auf dem Bon geht es Schritt für Schritt zum eigenen Budgethelfer in Java.
+  bill:
+  - label: Mittagsbudget
+    amount: 10,00 €
+  - label: Sandwich
+    amount: 7,50 €
+  - label: Übrig
+    amount: 2,50 €
+  lessons: Lektionen
+  greeting: Wie aus einem Gruß auf dem Bildschirm eine Zeile auf dem Kassenbon wird.
+  action: Lektion lesen
+  later: Geplante Lektionen
+  planned:
+  - name: Wie viel Geld habe ich?
+    topic: Variablen und Einheiten
+  - name: Wo ist mein Geld geblieben?
+    topic: Addition und Subtraktion
+  - name: Habe ich mein Budget überschritten?
+    topic: Vergleiche und Bedingungen
+  - name: Meine erste Einkaufsliste
+    topic: Arrays
+  - name: Wie viel habe ich diesen Monat ausgegeben?
+    topic: Schleifen
+  - name: Wir bringen der Bank einen neuen Trick bei
+    topic: Methoden
+  - name: Mein erster Budgethelfer
+    topic: Alles zusammenfügen
+
+lesson:
+  lesson: Lektion 1
+  title: Hello, Money!
+  description: Begrüße die Welt mit Java und gib eine Zeile für den Kassenbon aus. Was erscheint auf dem Bildschirm? Wer rechnet den Rest aus?
+  greetingLabel: Anweisung in Java
+  screen: Auf dem Bildschirm
+  terminal: Ein heller Cursor leuchtet auf dem grünen Bildschirm eines alten Computerterminals.
+  surprise: Im Titel steht ein Ausrufezeichen. Warum fehlt es auf dem Bildschirm?
+  intro: Auf dem Bildschirm steht genau der Text zwischen den doppelten Anführungszeichen. Sogar das Leerzeichen nach dem Komma stimmt überein. Das Ausrufezeichen fehlt im Text, also erscheint es auch nicht auf dem Bildschirm.
+  historyTitle: Die Geschichte von „Hello, World!“
+  history: "„Hello, World!“ heißt auf Deutsch „Hallo, Welt!“. Anfang der 1970er-Jahre schrieb Brian Kernighan bei Bell Labs eine Einführung in die Programmiersprache B. In einem Beispiel setzte der Computer einen Gruß aus mehreren Teilen zusammen."
+  pieces: Das Leerzeichen nach dem Komma im zweiten Teil trennt die beiden Wörter.
+  historyEnd: 1978 schlugen Kernighan und Dennis Ritchie in ihrem Buch <em>The C Programming Language</em> vor, mit einem Programm zu beginnen, das <code>hello, world</code> ausgibt. Der Gruß wurde zur Tradition.
+  why: Wenn der Gruß erscheint, weißt du, dass dein Programm läuft und wo du das Ergebnis findest. Weil wir Java am Beispiel von Geld lernen, wird aus <code>World</code> („Welt“) bei uns <code>Money</code> („Geld“).
+  readTitle: So liest du die Anweisung
+  terms: Ein <strong>Programm</strong> besteht aus Anweisungen für den Computer. Die in einer Programmiersprache geschriebenen Anweisungen heißen <strong>Code</strong>. Was das Programm anzeigt, ist die <strong>Ausgabe</strong>.
+  read: Lies <code>System.out.println</code> als „Zeige das an und wechsle dann in die nächste Zeile.“ In den runden Klammern steht, was angezeigt wird. Das Semikolon <code>;</code> beendet die Anweisung.
+  bang: Setzen wir das Ausrufezeichen direkt hinter <code>Money</code>, noch vor das schließende Anführungszeichen.
+  sources: Originaltexte
+  lunchTitle: Was steht auf dem Bon?
+  story: Fürs Mittagessen hast du <strong>10 €</strong> eingeplant. Das ist dein Budget. Du nimmst ein Sandwich für <strong>7,50 €</strong> und zahlst mit Karte. Die Kasse surrt, der Bon kommt heraus.
+  sandwich: Ein getoastetes Sandwich auf kariertem Papier. Daneben rollt sich ein Kassenbon leicht auf.
+  question: Wie wird aus unserem Gruß eine Zeile auf dem Kassenbon?
+  first: Nur der Text ändert sich
+  introLunch: Die Kasse kennt den Artikel und den Preis. In derselben Anweisung stehen jetzt der Name und der Preis des Sandwichs statt des Grußes in den Anführungszeichen.
+  source: Java-Code
+  output: Ausgabe
+  receipt: Sandwich 7,50 €
+  coffee: Kaffee 7,50 €
+  expression: 10,00 - 7,50
+  diagram: Im Java-Code steht Sandwich 7,50 € in doppelten Anführungszeichen. Auf dem Bon steht Sandwich 7,50 € ohne Anführungszeichen.
+  quoted: Text in Anführungszeichen
+  caption: Sogar die Leerzeichen, das Komma und das Eurozeichen stehen auf dem Bon. Die Anführungszeichen bleiben im Code.
+  string: Eine Folge von Zeichen heißt <strong>Zeichenkette</strong> (in Java <code>String</code>). Buchstaben, Leerzeichen, Ziffern, Komma und Eurozeichen bilden eine Zeichenkette. Auch <code>7,50</code> ist hier Text.
+  mathTitle: Wer hat die 2,50 € ausgerechnet?
+  math: Von 10 € bleiben nach dem Kauf für 7,50 € noch 2,50 € übrig. Das haben wir ausgerechnet. Das Programm kennt unser Budget noch gar nicht. Was passiert, wenn die Rechnung in Anführungszeichen steht?
+  mathWhy: Das Minuszeichen ist Text wie das S in Sandwich. Java zeigt es an und zieht nichts ab.
+  priceTitle: Morgen im Angebot
+  price: Auf der Karte kostet das Sandwich jetzt 6,90 €. Der Bon zeigt weiter <code>Sandwich 7,50 €</code>. Das Programm kennt die Speisekarte nicht. Es zeigt den Text zwischen den Anführungszeichen an.
+  wrongTitle: Wer hat Kaffee bestellt?
+  wrongItem: Auf deinem Tablett liegt ein Sandwich. Im Code steht jetzt <code>Kaffee</code> statt <code>Sandwich</code>.
+  cup: Eine Tasse Kaffee. Auf dem Bon steht versehentlich Kaffee anstelle des Sandwichs.
+  wrongLabel: Absichtlicher Fehler · falscher Artikel
+  wrongWhy: Auf dem Bon steht <code>Kaffee 7,50 €</code>. Nur der Name hat sich geändert, der Preis ist gleich geblieben. Java führt die Anweisung aus. Den Fehler erkennst du beim Blick aufs Tablett.
+  badTitle: Und ohne das zweite Anführungszeichen?
+  badLabel: Absichtlicher Fehler · am Ende fehlt ein Anführungszeichen
+  badWhy: Ohne das zweite Anführungszeichen nach dem Eurozeichen erkennt Java das Ende des Textes nicht. Das Programm startet nicht. Auf dem Bon erscheint keine Zeile.
+  setupTitle: Zwei Anweisungen in einem Programm
+  setupText: Die <strong>Klasse</strong> <code>Lunch</code> („Mittagessen“) bündelt Code unter einem Namen. Java beginnt bei <code>main</code>. Die Klammern <code>{ }</code> zeigen, was zusammengehört. Den Rest lassen wir erst einmal so stehen.
+  whyLines: Weil <code>println</code> die Zeile nach der Ausgabe beendet, steht der Einkauf unter dem Gruß.
+  next: Wie viel Geld habe ich?
+  bridge: Unsere Übungsapp <strong>Practice Bank</strong> soll zeigen, wie viel Geld fürs Mittagessen übrig bleibt. Zuerst muss sie sich das Budget von 10 € und den Preis von 7,50 € merken.
+  all: Alle Lektionen
+  top: Nach oben

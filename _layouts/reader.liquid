@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  {% assign english = site.data.locales[page.section].en %}
+  {% assign english = site.data.locales.en[page.section] %}
   <title>{% unless page.section == 'home' %}{{ english.title | escape }} — {% endunless %}Fintech from Zero</title>
   <meta name="description" content="{{ english.description | escape }}">
-  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
-  <script defer src="{{ '/assets/appearance.js' | relative_url }}"></script>
+  <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/appearance.js' | relative_url }}"></script>
 </head>
 <body{% unless page.section == 'lesson' %} class="guide"{% endunless %}>
   {% if page.section == 'profession' or page.section == 'lesson' %}

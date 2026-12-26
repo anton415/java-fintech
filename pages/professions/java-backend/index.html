@@ -3,9 +3,9 @@ layout: reader
 section: profession
 permalink: /java-backend/
 ---
-{% for locale in site.data.locales.profession %}
+{% for locale in site.data.locales %}
   {% assign lang = locale[0] %}
-  {% assign text = locale[1] %}
+  {% assign text = locale[1][page.section] %}
   <div class="edition" id="{{ lang }}" lang="{{ lang }}">
     {% include header.liquid %}
     <div class="introduction">
@@ -15,7 +15,7 @@ permalink: /java-backend/
         <p class="lead">{{ text.description }}</p>
       </div>
       <div class="terminal">
-        <img style="clip-path: url(#frame-terminal)" src="{{ '/assets/terminal.webp' | relative_url }}" width="960" height="640" alt="{{ text.terminal | escape }}">
+        <img style="clip-path: url(#frame-terminal)" src="{{ '/assets/images/terminal.webp' | relative_url }}" width="960" height="640" alt="{{ text.terminal | escape }}">
       </div>
     </div>
     {% include directory.liquid heading=text.levels target="level" url="/java-backend/zero/" summary=text.beginner %}

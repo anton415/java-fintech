@@ -3,9 +3,9 @@ layout: reader
 section: lesson
 permalink: /book/hello-money/
 ---
-{% for locale in site.data.locales.lesson %}
+{% for locale in site.data.locales %}
   {% assign lang = locale[0] %}
-  {% assign text = locale[1] %}
+  {% assign text = locale[1][page.section] %}
   <div class="edition" id="{{ lang }}" lang="{{ lang }}">
     {% include header.liquid %}
     <article aria-label="{{ text.lesson }}">
@@ -20,7 +20,7 @@ permalink: /book/hello-money/
           </div>
           <p class="question">{{ text.surprise }}</p>
         </div>
-        <img style="clip-path: url(#frame-terminal)" src="{{ '/assets/terminal.webp' | relative_url }}" width="960" height="640" alt="{{ text.terminal | escape }}">
+        <img style="clip-path: url(#frame-terminal)" src="{{ '/assets/images/terminal.webp' | relative_url }}" width="960" height="640" alt="{{ text.terminal | escape }}">
       </header>
 
       <section>
@@ -62,7 +62,7 @@ permalink: /book/hello-money/
             <p>{{ text.story }}</p>
             <p class="question">{{ text.question }}</p>
           </div>
-          <img style="clip-path: url(#frame-sandwich)" src="{{ '/assets/sandwich.webp' | relative_url }}" width="960" height="640" alt="{{ text.sandwich | escape }}">
+          <img style="clip-path: url(#frame-sandwich)" src="{{ '/assets/images/sandwich.webp' | relative_url }}" width="960" height="640" alt="{{ text.sandwich | escape }}">
         </div>
         <h3>{{ text.first }}</h3>
         <p>{{ text.introLunch }}</p>
@@ -100,7 +100,7 @@ permalink: /book/hello-money/
             <h2>{{ text.wrongTitle }}</h2>
             <p>{{ text.wrongItem }}</p>
           </div>
-          <img style="clip-path: url(#frame-coffee)" src="{{ '/assets/coffee.webp' | relative_url }}" width="440" height="440" alt="{{ text.cup | escape }}">
+          <img style="clip-path: url(#frame-coffee)" src="{{ '/assets/images/coffee.webp' | relative_url }}" width="440" height="440" alt="{{ text.cup | escape }}">
         </div>
         <div class="example">
           <strong class="tag">{{ text.wrongLabel }}</strong>
