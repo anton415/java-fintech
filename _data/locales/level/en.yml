@@ -2,8 +2,16 @@ level: Level
 title: From zero
 heading: Your first financial application
 description: You have $10 for lunch. A sandwich costs $7.50. Start with a line on the receipt and learn how to build a simple budget assistant in Java.
+bill:
+- label: Lunch budget
+  amount: "$10.00"
+- label: Sandwich
+  amount: "$7.50"
+- label: Left to spend
+  amount: "$2.50"
 lessons: Lessons
 greeting: How a greeting on the screen becomes a line on a receipt.
+action: Read lesson
 later: Upcoming lessons
 planned:
 - name: How much money do I have?

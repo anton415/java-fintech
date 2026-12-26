@@ -1,13 +1,22 @@
 name: Deutsch
 language: Sprache
 path: Seitenpfad
+theme: Farbschema
+themes:
+  system: System
+  light: Hell
+  dark: Dunkel
+note: Lies ohne Anmeldung oder Installation.
+project: Quellcode
 title: Startseite
-intro: Wie Banksoftware funktioniert
+intro: Ein illustriertes Buch
 description: Du hältst deine Karte ans Lesegerät und bezahlst dein Mittagessen. Was passiert dann? Entdecke an einem Einkauf, wie Banksoftware funktioniert.
-professions: Berufe im Fintech-Bereich
+cover: Ein Computer auf einem offenen Buch druckt einen Kassenbon. Daneben liegen Münzstapel.
+professions: Wähle einen Beruf
 backend: Das Backend erfasst den Einkauf und berechnet, wie viel vom Mittagsbudget übrig ist.
-other: Ein Einkauf aus sieben Perspektiven
-team: Bei derselben Kartenzahlung stellt sich jedes Teammitglied eine andere Frage.
+action: Zum Beruf
+other: Weitere Berufe im Fintech-Bereich
+team: Welche Fragen stellt sich der Rest des Teams bei diesem Einkauf? Für diese Berufe gibt es noch keine eigenen Lektionen.
 roles:
 - name: Produktmanagement
   question: Wann hilft eine Budgetwarnung?

@@ -1,21 +1,35 @@
 {% assign home = site.data.locales.home[lang] %}
-<header>
-  <a class="brand" lang="en" href="{{ '/' | relative_url }}#{{ lang }}">Fintech from <em>Zero</em></a>
+<header class="masthead">
+  <a class="wordmark" lang="en" href="{{ '/' | relative_url }}#{{ lang }}"><img src="{{ '/assets/mark.svg' | relative_url }}" width="38" height="38" alt="">Fintech from Zero</a>
   <nav class="languages" aria-label="{{ home.language }}">
     {% assign codes = 'en ru de' | split: ' ' %}
     {% for code in codes %}
-      <a lang="{{ code }}" hreflang="{{ code }}" href="#{{ code }}" aria-label="{{ site.data.locales.home[code].name }}"{% if code == lang %} aria-current="true"{% endif %}>{{ code | upcase }}</a>
+      {% assign name = site.data.locales.home[code].name %}
+      <a lang="{{ code }}" hreflang="{{ code }}" href="#{{ code }}" aria-label="{{ name }}"{% if code == lang %} aria-current="page"{% endif %}><span>{{ name }}</span><abbr aria-hidden="true">{{ code | upcase }}</abbr></a>
     {% endfor %}
   </nav>
+  <fieldset class="appearance">
+    <legend>{{ home.theme }}</legend>
+    {% assign modes = 'system light dark' | split: ' ' %}
+    {% for mode in modes %}
+      <label title="{{ home.themes[mode] }}">
+        <input type="radio" name="theme-{{ lang }}" value="{{ mode }}"{% if mode == 'system' %} checked{% endif %}>
+        <span>{{ home.themes[mode] }}</span>
+      </label>
+    {% endfor %}
+  </fieldset>
 </header>
 {% unless page.section == 'home' %}
-<nav class="path" aria-label="{{ home.path }}">
+<nav class="crumbs" aria-label="{{ home.path }}">
   <a href="{{ '/' | relative_url }}#{{ lang }}">{{ home.title }}</a>
   {% if page.section == 'level' or page.section == 'lesson' %}
+    <span aria-hidden="true">/</span>
     <a href="{{ '/java-backend/' | relative_url }}#{{ lang }}">{{ site.data.locales.profession[lang].title }}</a>
   {% endif %}
   {% if page.section == 'lesson' %}
+    <span aria-hidden="true">/</span>
     <a href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">{{ site.data.locales.level[lang].title }}</a>
   {% endif %}
+  <span aria-hidden="true">/</span><span aria-current="page">{{ text.title }}</span>
 </nav>
 {% endunless %}

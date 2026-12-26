@@ -1,0 +1,41 @@
+<section class="directory">
+  <h2>{{ include.heading }}</h2>
+  <a class="entry" href="{{ include.url | relative_url }}#{{ lang }}">
+    <svg class="symbol" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      {% case page.section %}
+        {% when 'home' %}<path d="M8 7l-6 5 6 5m8-10 6 5-6 5M14 4l-4 16"/>
+        {% when 'profession' %}<path d="M12 21V11m0 3C5 14 3 10 3 6c6 0 9 2 9 8Zm0-3c0-6 4-9 10-9 0 6-4 9-10 9ZM6 21h12"/>
+        {% when 'level' %}<path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2v15"/>
+      {% endcase %}
+    </svg>
+    <span class="entry-copy">
+      <strong{% if include.target == 'lesson' %} lang="en"{% endif %}>{{ site.data.locales[include.target][lang].title }}</strong>
+      <span>{{ include.summary }}</span>
+    </span>
+    <span class="action">{{ text.action }}
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </span>
+  </a>
+  {% if page.section == 'home' %}
+    <details class="perspectives">
+      <summary>{{ text.other }}</summary>
+      <p>{{ text.team }}</p>
+      <dl class="later">
+        {% for role in text.roles %}
+          <div><dt>{{ role.name }}</dt><dd>{{ role.question }}</dd></div>
+        {% endfor %}
+      </dl>
+    </details>
+  {% else %}
+    <h3 class="subheading">{{ text.later }}</h3>
+    <dl class="later">
+      {% for item in text.planned %}
+        <div><dt>{{ item.name }}</dt><dd>{{ item.topic }}</dd></div>
+      {% endfor %}
+    </dl>
+  {% endif %}
+</section>
+<footer>
+  <span>{{ site.data.locales.home[lang].note }}</span>
+  <a href="https://github.com/anton415/fintech-from-zero">{{ site.data.locales.home[lang].project }} ↗</a>
+</footer>

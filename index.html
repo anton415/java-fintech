@@ -6,22 +6,16 @@ permalink: /
 {% for locale in site.data.locales.home %}
   {% assign lang = locale[0] %}
   {% assign text = locale[1] %}
-  <article id="{{ lang }}" lang="{{ lang }}">
+  <div class="edition" id="{{ lang }}" lang="{{ lang }}">
     {% include header.liquid %}
-    <p class="label">{{ text.intro }}</p>
-    <h1 lang="en">Fintech <em>from Zero</em></h1>
-    <p class="lead">{{ text.description }}</p>
-
-    <h2>{{ text.professions }}</h2>
-    <a class="next" href="{{ '/java-backend/' | relative_url }}#{{ lang }}">{{ site.data.locales.profession[lang].title }}</a>
-    <p>{{ text.backend }}</p>
-
-    <h2>{{ text.other }}</h2>
-    <p>{{ text.team }}</p>
-    <dl>
-      {% for role in text.roles %}
-        <div><dt>{{ role.name }}</dt><dd>{{ role.question }}</dd></div>
-      {% endfor %}
-    </dl>
-  </article>
+    <div class="cover">
+      <div>
+        <p class="kicker">{{ text.intro }}</p>
+        <h1 lang="en">Fintech <em>from <span>Zero</span></em></h1>
+        <p class="lead">{{ text.description }}</p>
+      </div>
+      <img src="{{ '/assets/cover.webp' | relative_url }}" width="1080" height="720" fetchpriority="high" alt="{{ text.cover | escape }}">
+    </div>
+    {% include directory.liquid heading=text.professions target="profession" url="/java-backend/" summary=text.backend %}
+  </div>
 {% endfor %}
