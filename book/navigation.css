@@ -78,6 +78,12 @@ body { max-width: 82rem; padding-inline: clamp(1.1rem, 6vw, 5rem) }
   letter-spacing: -.048em;
   hyphens: auto;
 }
+/* Keep the Russian job title intact before its Java qualifier. */
+.introduction:lang(ru):has(.terminal) h1 {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  text-wrap: pretty;
+  hyphens: manual;
+}
 .introduction .lead { max-width: 49ch }
 .terminal { width: min(94%, 23rem); justify-self: center }
 .bill {
@@ -193,7 +199,9 @@ body { max-width: 82rem; padding-inline: clamp(1.1rem, 6vw, 5rem) }
   .cover h1 { font-size: clamp(4.1rem, 15vw, 6.1rem) }
   .cover h1 em { display: inline-block }
   .cover img { width: min(90%, 22rem) }
-  .introduction h1 { font-size: clamp(2.4rem, 8.7vw, 3.3rem) }
+  .introduction h1 { font-size: clamp(2rem, 8.7vw, 3.3rem) }
+  .introduction:lang(ru):has(.terminal) h1 { font-size: clamp(1.65rem, 8vw, 3.3rem) }
+  .introduction:lang(de) h1 { font-size: clamp(1.7rem, 8.6vw, 3.3rem) }
   .kicker { font-size: .69rem }
   .lead { font-size: 1.15rem; max-width: 52ch }
   .terminal { width: 13.5rem; max-width: 80% }
@@ -213,6 +221,11 @@ body { max-width: 82rem; padding-inline: clamp(1.1rem, 6vw, 5rem) }
   .appearance span { min-height: 2.18rem }
   .cover h1 { font-size: clamp(3.9rem, 17.75vw, 5.85rem) }
   .cover h1 em { display: block }
+  .cover, .introduction { padding-block: 1.3rem; gap: 1.15rem }
+  .cover img { width: min(81%, 19rem) }
+  /* The title below identifies the current page. Keep all parent links. */
+  .crumbs > span:nth-last-child(-n+2) { display: none }
+  .crumbs a:only-of-type::before { content: '← ' }
 }
 @media (max-width: 23rem) {
   .masthead .wordmark { font-size: 1.15rem }

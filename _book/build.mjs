@@ -134,7 +134,7 @@ async function render(page, lang, chapter) {
       </details>
     </section>`;
   } else if (page === 'profession') {
-    const chapterPage = await readFile(new URL(route('lesson', lang, chapters[0]), root), 'utf8');
+    const chapterPage = await readFile(new URL(`book/hello-money/${lang}.html`, root), 'utf8');
     const cutout = chapterPage.match(/<clipPath id="frame-terminal-[\s\S]*?<\/clipPath>/)[0];
     body = `<div class="introduction">
       <div>
