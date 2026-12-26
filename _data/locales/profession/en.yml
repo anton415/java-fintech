@@ -1,8 +1,10 @@
 profession: Profession
 title: Java backend developer
 description: The app on your phone shows the price of lunch. Behind the screen, a Java service records the purchase and updates your balance. We’ll follow that payment through Practice Bank, a fictional bank.
-levels: Levels
+terminal: A vintage computer with a cursor on its screen.
+levels: Choose a level
 beginner: The first line of Java prints a receipt. From there, we’ll see how the program can work out what’s left for lunch.
+action: View lessons
 later: Planned levels
 planned:
 - name: Junior

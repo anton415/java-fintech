@@ -1,0 +1,15 @@
+<svg class="cutouts" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <clipPath id="frame-terminal" clipPathUnits="objectBoundingBox">
+      <path clip-rule="evenodd" transform="scale(0.0010416667 0.0015625000)" d="M 172 307 Q 179 289 201 201 L 142 189 Q 133 184 144 157 L 174 163 L 159 131 Q 159 121 184 108 L 216 150 L 237 93 Q 250 51 292 37 C 402 -7 513 -7 667 23 C 760 40 791 60 800 125 Q 817 213 824 330 C 917 343 930 413 855 430 Q 843 431 841 449 Q 833 469 805 476 L 818 511 Q 812 532 776 543 L 647 611 Q 577 644 496 640 C 356 631 164 606 91 591 Q 67 587 74 560 Q 24 516 74 441 Q 159 340 172 307 Z M 821 372 Q 816 404 803 430 Q 805 432 808 419 Q 814 397 859 388 Q 849 376 821 372 Z"/>
+    </clipPath>
+    {% if page.section == 'lesson' %}
+    <clipPath id="frame-sandwich" clipPathUnits="objectBoundingBox">
+      <path clip-rule="evenodd" transform="scale(0.0010416667 0.0015625000)" d="M 18 510 L 1 429 Q 31 348 33 326 Q 13 277 29 253 L 86 149 Q 93 141 103 146 L 143 163 L 202 49 Q 224 7 284 18 L 633 125 Q 732 73 755 92 Q 801 157 842 244 L 921 266 Q 975 290 938 380 L 916 391 Q 976 450 955 468 L 938 484 Q 947 503 904 516 L 773 603 Q 768 607 733 601 C 605 565 557 646 448 621 Q 256 569 199 625 L 95 611 L 9 583 Q -4 578 1 553 Z"/>
+    </clipPath>
+    <clipPath id="frame-coffee" clipPathUnits="objectBoundingBox">
+      <path clip-rule="evenodd" transform="scale(0.0022727273 0.0022727273)" d="M 206 111 C 152 98 161 59 201 42 Q 229 22 191 29 C 190 -5 246 0 247 41 C 286 39 295 76 251 92 Q 232 100 236 110 Q 296 113 311 164 C 386 149 401 227 352 267 Q 389 309 356 356 L 393 378 L 300 430 L 152 422 L 68 408 L 88 392 C 9 331 36 262 100 234 C 69 145 146 110 206 111 Z M 197 72 Q 208 62 224 58 Q 242 45 248 61 Q 216 69 215 96 Q 195 92 197 72 Z M 310 242 Q 344 223 326 217 Q 318 215 310 242 Z"/>
+    </clipPath>
+    {% endif %}
+  </defs>
+</svg>

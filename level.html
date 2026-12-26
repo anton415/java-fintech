@@ -6,21 +6,20 @@ permalink: /java-backend/zero/
 {% for locale in site.data.locales.level %}
   {% assign lang = locale[0] %}
   {% assign text = locale[1] %}
-  <article id="{{ lang }}" lang="{{ lang }}">
+  <div class="edition" id="{{ lang }}" lang="{{ lang }}">
     {% include header.liquid %}
-    <p class="label">{{ text.level }} · {{ text.title }}</p>
-    <h1>{{ text.heading }}</h1>
-    <p class="lead">{{ text.description }}</p>
-
-    <h2>{{ text.lessons }}</h2>
-    <a class="next" lang="en" href="{{ '/book/hello-money/' | relative_url }}#{{ lang }}">{{ site.data.locales.lesson[lang].title }}</a>
-    <p>{{ text.greeting }}</p>
-
-    <h2>{{ text.later }}</h2>
-    <dl>
-      {% for lesson in text.planned %}
-        <div><dt>{{ lesson.name }}</dt><dd>{{ lesson.topic }}</dd></div>
-      {% endfor %}
-    </dl>
-  </article>
+    <div class="introduction">
+      <div>
+        <p class="kicker">{{ text.level }} · {{ text.title }}</p>
+        <h1>{{ text.heading }}</h1>
+        <p class="lead">{{ text.description }}</p>
+      </div>
+      <dl class="bill">
+        {% for row in text.bill %}
+          <div><dt>{{ row.label }}</dt><dd>{{ row.amount }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+    {% include directory.liquid heading=text.lessons target="lesson" url="/book/hello-money/" summary=text.greeting %}
+  </div>
 {% endfor %}

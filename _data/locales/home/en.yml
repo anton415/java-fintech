@@ -1,13 +1,22 @@
 name: English
 language: Language
 path: Breadcrumbs
+theme: Reading theme
+themes:
+  system: System
+  light: Light
+  dark: Dark
+note: No sign-in or installation required.
+project: Source code
 title: Home
-intro: A guide to banking software
+intro: An illustrated guide
 description: You tap your card to pay for lunch. What happens next? Discover how banking software works, one purchase at a time.
-professions: Professions in fintech
+cover: A computer on an open book prints a receipt beside stacks of coins.
+professions: Choose a profession
 backend: The backend records the purchase and checks how much of your lunch budget is left.
-other: One purchase, seven perspectives
-team: The same card payment raises a different question for each person on the team.
+action: Explore this role
+other: Other professions in fintech
+team: How would other people on the team approach the same purchase? These perspectives don’t have lessons yet.
 roles:
 - name: Product manager
   question: When would a budget alert be useful?

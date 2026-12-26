@@ -1,8 +1,10 @@
 profession: Beruf
 title: Java-Backend-Entwicklung
 description: Auf deinem Handy siehst du den Preis des Mittagessens. Im Hintergrund erfasst ein Java-Dienst den Einkauf und aktualisiert den Kontostand. Wir verfolgen die Zahlung bei unserer fiktiven Bank Practice Bank.
-levels: Stufen
+terminal: Ein alter Computer mit einem Cursor auf dem Bildschirm.
+levels: Wähle eine Stufe
 beginner: Die erste Zeile Java gibt einen Kassenbon aus. Danach geht es darum, wie das Programm das restliche Mittagsbudget berechnet.
+action: Zu den Lektionen
 later: Geplante Stufen
 planned:
 - name: Junior

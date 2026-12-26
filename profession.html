@@ -6,21 +6,18 @@ permalink: /java-backend/
 {% for locale in site.data.locales.profession %}
   {% assign lang = locale[0] %}
   {% assign text = locale[1] %}
-  <article id="{{ lang }}" lang="{{ lang }}">
+  <div class="edition" id="{{ lang }}" lang="{{ lang }}">
     {% include header.liquid %}
-    <p class="label">{{ text.profession }}</p>
-    <h1>{{ text.title }}</h1>
-    <p class="lead">{{ text.description }}</p>
-
-    <h2>{{ text.levels }}</h2>
-    <a class="next" href="{{ '/java-backend/zero/' | relative_url }}#{{ lang }}">{{ site.data.locales.level[lang].title }}</a>
-    <p>{{ text.beginner }}</p>
-
-    <h2>{{ text.later }}</h2>
-    <dl>
-      {% for level in text.planned %}
-        <div><dt>{{ level.name }}</dt><dd>{{ level.topic }}</dd></div>
-      {% endfor %}
-    </dl>
-  </article>
+    <div class="introduction">
+      <div>
+        <p class="kicker">{{ text.profession }}</p>
+        <h1>{{ text.title }}</h1>
+        <p class="lead">{{ text.description }}</p>
+      </div>
+      <div class="terminal">
+        <img style="clip-path: url(#frame-terminal)" src="{{ '/assets/terminal.webp' | relative_url }}" width="960" height="640" alt="{{ text.terminal | escape }}">
+      </div>
+    </div>
+    {% include directory.liquid heading=text.levels target="level" url="/java-backend/zero/" summary=text.beginner %}
+  </div>
 {% endfor %}

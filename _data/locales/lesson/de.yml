@@ -3,6 +3,7 @@ title: Hello, Money!
 description: Begrüße die Welt mit Java und gib eine Zeile für den Kassenbon aus. Was erscheint auf dem Bildschirm? Wer rechnet den Rest aus?
 greetingLabel: Anweisung in Java
 screen: Auf dem Bildschirm
+terminal: Ein heller Cursor leuchtet auf dem grünen Bildschirm eines alten Computerterminals.
 surprise: Im Titel steht ein Ausrufezeichen. Warum fehlt es auf dem Bildschirm?
 intro: Auf dem Bildschirm steht genau der Text zwischen den doppelten Anführungszeichen. Sogar das Leerzeichen nach dem Komma stimmt überein. Das Ausrufezeichen fehlt im Text, also erscheint es auch nicht auf dem Bildschirm.
 historyTitle: Die Geschichte von „Hello, World!“
@@ -17,12 +18,17 @@ bang: Setzen wir das Ausrufezeichen direkt hinter <code>Money</code>, noch vor d
 sources: Originaltexte
 lunchTitle: Was steht auf dem Bon?
 story: Fürs Mittagessen hast du <strong>10 €</strong> eingeplant. Das ist dein Budget. Du nimmst ein Sandwich für <strong>7,50 €</strong> und zahlst mit Karte. Die Kasse surrt, der Bon kommt heraus.
+sandwich: Ein getoastetes Sandwich auf kariertem Papier. Daneben rollt sich ein Kassenbon leicht auf.
+question: Wie wird aus unserem Gruß eine Zeile auf dem Kassenbon?
+first: Nur der Text ändert sich
 introLunch: Die Kasse kennt den Artikel und den Preis. In derselben Anweisung stehen jetzt der Name und der Preis des Sandwichs statt des Grußes in den Anführungszeichen.
 source: Java-Code
 output: Ausgabe
 receipt: Sandwich 7,50 €
 coffee: Kaffee 7,50 €
 expression: 10,00 - 7,50
+diagram: Im Java-Code steht Sandwich 7,50 € in doppelten Anführungszeichen. Auf dem Bon steht Sandwich 7,50 € ohne Anführungszeichen.
+quoted: Text in Anführungszeichen
 caption: Sogar die Leerzeichen, das Komma und das Eurozeichen stehen auf dem Bon. Die Anführungszeichen bleiben im Code.
 string: Eine Folge von Zeichen heißt <strong>Zeichenkette</strong> (in Java <code>String</code>). Buchstaben, Leerzeichen, Ziffern, Komma und Eurozeichen bilden eine Zeichenkette. Auch <code>7,50</code> ist hier Text.
 mathTitle: Wer hat die 2,50 € ausgerechnet?
@@ -32,6 +38,7 @@ priceTitle: Morgen im Angebot
 price: Auf der Karte kostet das Sandwich jetzt 6,90 €. Der Bon zeigt weiter <code>Sandwich 7,50 €</code>. Das Programm kennt die Speisekarte nicht. Es zeigt den Text zwischen den Anführungszeichen an.
 wrongTitle: Wer hat Kaffee bestellt?
 wrongItem: Auf deinem Tablett liegt ein Sandwich. Im Code steht jetzt <code>Kaffee</code> statt <code>Sandwich</code>.
+cup: Eine Tasse Kaffee. Auf dem Bon steht versehentlich Kaffee anstelle des Sandwichs.
 wrongLabel: Absichtlicher Fehler · falscher Artikel
 wrongWhy: Auf dem Bon steht <code>Kaffee 7,50 €</code>. Nur der Name hat sich geändert, der Preis ist gleich geblieben. Java führt die Anweisung aus. Den Fehler erkennst du beim Blick aufs Tablett.
 badTitle: Und ohne das zweite Anführungszeichen?
